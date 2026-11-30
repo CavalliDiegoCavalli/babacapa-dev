@@ -2159,3 +2159,14 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 .sav-rporta{display:block;color:#fff;font-weight:800}
 /* pagina PRO: i filtri restano fermi in alto, il resto scorre (Diego, 2026-11-30) */
 .sav-anf{position:sticky;top:0;z-index:5;background:var(--page);margin:0 calc(-1 * var(--space-16));padding:var(--space-8) var(--space-16);border-bottom:1px solid var(--line)}
+/* 1.35.3-dev.2 (Diego, 2026-11-30): fallo, palla persa e portaggio su una riga, uguali per mia squadra e avversari */
+.sav-rag3{display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.sav-rg1{display:flex;flex-direction:column;gap:4px;min-width:0}
+/* proposta G (Diego, 2026-11-30): esagoni numerati grandi quanto il numero e barra di confronto sopra il campo */
+.sav-rcin,.sav-anc{container-type:inline-size}
+.sav-hx.is-num{display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:calc(1.1cqw + .45cqw * var(--hk,1));line-height:1}
+.sav-cmp{display:flex;min-height:40px;flex:none}
+.sav-cmps{flex-basis:0;min-width:max-content;display:flex;align-items:center;gap:8px;padding:4px 12px;color:#fff;font-size:var(--fs-13);font-weight:800}
+.sav-cmps.is-r{justify-content:flex-end}
+.sav-cmps b.num{font-family:var(--font-mono);font-size:var(--fs-20)}
+.sav-cmps small{font-weight:600;opacity:.92;font-size:var(--fs-12)}
