@@ -1661,7 +1661,7 @@ body.pdv-on{overflow:hidden}
 .sav-rflip{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:var(--fs-14);display:flex;gap:var(--space-8);align-items:center;cursor:pointer}
 .sav-rqs{display:flex;gap:6px;font-size:var(--fs-13);font-weight:800}
 .sav-rqs span{padding:6px 10px;border:1px solid var(--line);color:var(--muted)}.sav-rqs .is-on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.sav-rgrid{flex:1;display:grid;gap:var(--space-12);padding:var(--space-12);min-height:0;grid-template-columns:150px minmax(0,1fr) 150px;grid-template-rows:minmax(0,1fr)}
+.sav-rgrid{flex:1;display:grid;gap:var(--space-12);padding:var(--space-12);min-height:0;grid-template-columns:184px minmax(0,1fr) 184px;grid-template-rows:minmax(0,1fr)}
 .sav-rside{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--rc);padding:10px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
 .sav-rsn{font-family:var(--font-display);font-stretch:var(--display-w);font-weight:900;font-style:italic;text-transform:uppercase;font-size:var(--fs-20);line-height:1}
 .sav-rsubq{background:var(--brand-orange);color:var(--ink);padding:6px 8px;font-size:var(--fs-12);font-weight:800;display:flex;flex-direction:column;gap:2px}
@@ -1680,7 +1680,7 @@ body.pdv-on{overflow:hidden}
 .sav-rpips i.is-on{background:var(--crit);border-color:var(--crit)}
 .sav-rpl.is-sel em{color:rgba(255,255,255,.85)}.sav-rpl.is-sel .sav-rcnt i{background:rgba(255,255,255,.3)}.sav-rpl.is-sel .sav-rcnt i.is-on,.sav-rpl.is-sel .sav-rcnt i.is-full{background:#fff}
 .sav-rpl.is-sel .sav-rpips i{border-color:rgba(255,255,255,.6)}.sav-rpl.is-sel .sav-rpips i.is-on{background:#fff;border-color:#fff}
-.sav-rbench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sav-rbench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .sav-rbch{height:40px;border:1.5px dashed var(--line-strong);background:var(--surface);color:var(--ri);font-family:var(--font-mono);font-weight:700;font-size:var(--fs-15);cursor:pointer;border-radius:var(--radius-md);padding:0}
 .sav-rbch.is-on{background:var(--brand-orange);border:1.5px solid var(--brand-orange);color:var(--ink)}
 .sav-rbadd{color:var(--muted);display:grid;place-items:center}.sav-rbadd svg{width:16px;height:16px}
@@ -1795,7 +1795,7 @@ body.pdv-on{overflow:hidden}
 .sav-rsc{display:flex;flex-direction:column;min-width:0}.sav-rsc b{font-size:var(--fs-14)}.sav-rsc small{font-size:var(--fs-12);color:var(--muted)}
 .sav-rsn2{font-size:var(--fs-13);color:var(--muted)}
 /* schermi più piccoli dell'iPad Air: si scorre, niente si taglia */
-@media (max-width:1020px){.sav-rgrid{grid-template-columns:132px minmax(0,1fr) 132px}.sav-rpad--l{left:12px}.sav-rpad--r{right:12px}}
+@media (max-width:1020px){.sav-rgrid{grid-template-columns:164px minmax(0,1fr) 164px}.sav-rpad--l{left:12px}.sav-rpad--r{right:12px}}
 @media (max-width:760px){body:not(.sav-rot) :is(.sav-rtwo,.sav-rendg){grid-template-columns:minmax(0,1fr)}body:not(.sav-rot) .sav-rgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}body:not(.sav-rot) .sav-rmid{order:4;grid-column:1/-1}
   body:not(.sav-rot) .sav-rtabs{min-height:260px}body:not(.sav-rot) .sav-rfcols{grid-template-columns:minmax(0,1fr)}body:not(.sav-rot) :is(.sav-rpad,.sav-rfix){left:12px;right:12px;width:auto;transform:none;top:80px}.sav-rses{grid-template-columns:minmax(0,1fr) auto}.sav-rst{grid-column:1/-1}}
 /* telefono in verticale: la raccolta ruota di 90° e si usa in orizzontale (Diego, 2026-11-21; svrRot) */
@@ -2140,3 +2140,22 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 .cpk-f{display:flex;align-items:center;gap:var(--space-12)}
 .cpk-now{width:56px;height:56px;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px var(--line-strong)}
 .cpk-hex{font-family:var(--font-mono,monospace);font-size:var(--fs-14);color:var(--muted)}
+
+/* 1.35.3-dev.1 (Diego, 2026-11-30): numero, ruolo e nome nella card del giocatore come nel referto (cifra del ruolo in
+   grassetto, variante, cognome e iniziale); panchina a due colonne con il nome */
+.sav-rpl{height:92px;padding:0 4px;min-width:0}
+.sav-rpl .sav-rpnm{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;word-break:break-word;line-height:1.15}
+.sav-rpk{display:flex;align-items:baseline;gap:4px;max-width:100%}
+.sav-rpno{font-size:21px;line-height:1;color:var(--ri);font-weight:500}.sav-rpno>span{font-weight:900}
+.sav-rvr{font-style:normal;font-size:var(--fs-11);font-weight:800;padding:0 4px;border:1px solid currentColor;color:var(--ri);line-height:1.4}
+.sav-rpnm{font-size:var(--fs-12);font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.sav-rpnm.is-role{color:var(--muted);font-weight:600}
+.sav-rpl.is-sel .sav-rpno,.sav-rpl.is-sel .sav-rvr,.sav-rpl.is-sel .sav-rpnm{color:#fff}
+.sav-rbch{height:auto;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 4px;font-family:inherit;min-width:0}
+.sav-rbch .sav-rpno{font-size:var(--fs-15)}.sav-rbch .sav-rpnm{font-size:var(--fs-11)}
+.sav-rbch.is-on .sav-rpno,.sav-rbch.is-on .sav-rvr,.sav-rbch.is-on .sav-rpnm{color:var(--ink)}
+.sav-rbadd{min-height:44px}
+/* dopo il portaggio il riquadro del pivot lo dice (Diego, 2026-11-30) */
+.sav-rporta{display:block;color:#fff;font-weight:800}
+/* pagina PRO: i filtri restano fermi in alto, il resto scorre (Diego, 2026-11-30) */
+.sav-anf{position:sticky;top:0;z-index:5;background:var(--page);margin:0 calc(-1 * var(--space-16));padding:var(--space-8) var(--space-16);border-bottom:1px solid var(--line)}
