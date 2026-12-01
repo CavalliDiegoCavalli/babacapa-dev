@@ -2197,7 +2197,10 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 /* 1.35.3-dev.4 (Diego, 2026-12-01) */
 /* Inverti le panchine sopra le due squadre, al centro */
 .sav-rtwo{position:relative}
-.sav-rtwo>.sav-rbenchb{position:absolute;left:50%;top:var(--space-16);transform:translateX(-50%);z-index:2;box-shadow:var(--shadow-dialog)}
+/* sul fondo delle card delle squadre, al centro (Diego, 2026-12-01: in alto copriva il nome della squadra di destra);
+   le card lasciano in fondo lo spazio del pulsante */
+.sav-rtwo>.sav-rbenchb{position:absolute;left:50%;bottom:calc(var(--space-16) + 8px);transform:translateX(-50%);z-index:2;box-shadow:var(--shadow-dialog)}
+.sav-rtwo>.sav-rteam{padding-bottom:72px}
 .sav-rteam{will-change:transform}
 /* maglie degli avversari: scelta nel colore della squadra */
 .sav-aonb.is-on{background:var(--oc);border-color:var(--ob);color:var(--oi)}
