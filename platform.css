@@ -2170,3 +2170,26 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 .sav-cmps.is-r{justify-content:flex-end}
 .sav-cmps b.num{font-family:var(--font-mono);font-size:var(--fs-20)}
 .sav-cmps small{font-weight:600;opacity:.92;font-size:var(--fs-12)}
+
+/* 1.35.3-dev.3 (Diego, 2026-12-01) */
+/* cambio come nel referto: in campo chi può uscire in evidenza, gli altri spenti con il motivo */
+.sav-rpl.is-cok{border:2px solid var(--ok);background:var(--ok-soft)}
+.sav-rpl.is-cno{opacity:.45;cursor:not-allowed}
+.sav-rwhy{font-size:var(--fs-11);font-weight:800;color:var(--crit);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.sav-rwhy.is-ok{color:var(--ok)}
+/* mentre si segna il punto dell'azione il campo resta in evidenza e il resto si rabbuia */
+.sav-rdim{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:4}
+.sav-rlive.is-asking .sav-rcbox{z-index:5}
+/* Inverti le panchine visibile nella preparazione */
+.sav-rbenchb{align-self:center}
+/* avversari per ruolo: ruoli e maglie */
+.sav-aor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-8)}
+.sav-aorb{min-height:96px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.sav-aorb b{font-family:var(--font-mono);font-size:var(--fs-32,32px);line-height:1}
+.sav-aorb span{font-weight:800;font-size:var(--fs-13)}
+.sav-aorb small{color:var(--muted);font-size:var(--fs-11)}
+.sav-aon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-8)}
+.sav-aonb{min-height:64px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:var(--fs-20);font-weight:700;cursor:pointer}
+.sav-aonb.is-on{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.sav-aonb:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+@media (max-width:560px){.sav-aor{grid-template-columns:repeat(3,minmax(0,1fr))}}
