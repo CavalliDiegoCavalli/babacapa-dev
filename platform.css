@@ -2108,8 +2108,8 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 
 /* 1.35.2-dev.2 (Diego, 2026-11-26): barre dei tab adattive (squadra, sezione, ente, stagione, modifica della squadra): ogni tab
    tiene la scritta su una riga; se non ci stanno tutti la barra scorre in orizzontale */
-:is(.mgx-tabs,.szp-tabs,.ent-tabs,.sqf-tabs).seg.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex-wrap:nowrap}
-:is(.mgx-tabs,.szp-tabs,.ent-tabs,.sqf-tabs).seg.tabs::-webkit-scrollbar{display:none}
+:is(.mgx-tabs,.szp-tabs,.ent-tabs,.sqf-tabs,.attabs).seg.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex-wrap:nowrap}
+:is(.mgx-tabs,.szp-tabs,.ent-tabs,.sqf-tabs,.attabs).seg.tabs::-webkit-scrollbar{display:none}
 .sp[data-register] :is(.mgx-tabs,.szp-tabs,.ent-tabs,.sqf-tabs).seg.tabs button{flex:1 0 auto;white-space:nowrap}
 /* titolo e barra dei tab fermi in alto mentre la pagina scorre (sezione pubblica e di gestione, ente, stagione) */
 .szp-top,.ent-top{position:sticky;top:0;z-index:6;display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-8) 0 var(--space-12);margin-top:calc(-1 * var(--space-8));background:var(--page)}
@@ -2248,3 +2248,49 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 .sdq{gap:var(--space-12);margin:var(--space-8) 0}
 .sdq-t{display:flex;align-items:flex-end;gap:var(--space-12);flex-wrap:wrap}
 .sdq-t .sp-field{flex:1;min-width:200px}
+/* 1.35.3-dev.8 (Diego, 2026-12-01): sul telefono .span2 del referto (styles.css) creava una seconda colonna stretta nei moduli a
+   griglia (campi schiacciati e testi sovrapposti nella finestra dell'atleta): in una griglia di modulo .span2 prende la riga intera */
+.fgrid>.span2{grid-column:1/-1}
+/* finestra dell'atleta a tab, ruolo e maglia sulla stessa riga, Salva e Annulla sempre in fondo */
+.attabs.seg.tabs button{flex:1 0 auto;white-space:nowrap;padding:0 var(--space-12)}
+.attab-p[hidden]{display:none!important}
+.sheet:has(>#atnew .attabs){height:min(880px,92%)}
+.sheet>#atnew:has(.attabs){display:flex;flex-direction:column;gap:var(--space-12);flex:1;min-height:0}
+#atnew .attabs{margin:var(--space-4) 0 var(--space-4)}
+#atnew>*{flex:none}
+#atnew>.atdlg{flex:1 0 auto}
+#sqfdlg>*{flex:none}
+#sqfdlg>.sqf-pane{flex:1 0 auto}
+#atnew .atfoot{margin-top:auto}
+.attab-p{display:flex;flex-direction:column;gap:var(--space-16);min-width:0}
+.atgen,.attab-p .fgrid{min-width:0}
+.atgen>*{min-width:0}
+.atrm{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-8) var(--space-12);min-width:0}
+.atrm-r{display:contents}
+.atrm-r>.field{min-width:0;order:1}
+.atrm .atnum{order:2}
+.atrm .atvar{order:3;flex:0 0 100%}
+.atroles.seg.tabs{width:auto}
+.atroles.seg.tabs button{flex:0 0 auto;min-width:0;width:44px;padding:0}
+.atrm .atnum{flex:none;width:68px}
+.atrm .atnum input{width:68px;text-align:center;font-family:var(--font-mono)}
+.atvar.seg.tabs{width:100%}
+.atvar.seg.tabs button{flex:0 0 auto;min-width:56px}
+.atfoot{position:sticky;bottom:calc(-1 * var(--space-24));margin:0 calc(-1 * var(--space-24)) calc(-1 * var(--space-24));padding:var(--space-12) var(--space-24) var(--space-16);background:var(--surface);border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:var(--space-8);z-index:2}
+.atfoot .arow{margin:0}
+.atfoot .amsg:empty{display:none}
+@media (max-width:420px){.atroles.seg.tabs{gap:2px}.atroles.seg.tabs button{width:36px}.atrm .atnum,.atrm .atnum input{width:56px}}
+.sdq-t{flex-direction:column;align-items:stretch;gap:var(--space-4)}
+.sdq-r{display:flex;align-items:flex-end;gap:var(--space-12);flex-wrap:wrap}
+.sdq-r .sp-field{flex:1;min-width:180px}
+.sdq-r .sp-btn{height:44px}
+.cvp input.cvin{width:46px;height:42px;flex:none;padding:0;text-align:center;font-family:var(--font-display);font-stretch:var(--display-w);font-size:var(--fs-20);font-weight:700;border:1.5px solid var(--line-strong);border-radius:var(--radius-2);background:var(--surface);color:var(--ink);accent-color:auto}
+.cvp input.cvin.miss{border-color:var(--warn)}
+.cvp input.cvin.dup{border-color:var(--crit);color:var(--crit);background:var(--crit-soft)}
+.cvp .cvdup{color:var(--crit)}
+.sheet.sqf-sheet{width:min(820px,calc(100vw - 24px));height:min(760px,92%)}
+.sheet.sqf-sheet>#sqfdlg{display:flex;flex-direction:column;gap:var(--space-16);flex:1;min-height:0}
+.sqf-t{font-size:22px;font-family:var(--display);font-stretch:var(--display-w)}
+#sqfdlg .sqf-tabs{max-width:none;flex:none}
+.sqffoot{margin-top:auto}
+.sqffoot-a{gap:var(--space-12);align-items:center}
