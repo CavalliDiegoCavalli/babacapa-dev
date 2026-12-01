@@ -909,9 +909,8 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .appbar.live-bar{grid-template-columns:minmax(0,1fr) auto auto}
 /* cronometro su schermi bassi o stretti: quadrati più piccoli e cifre ridotte, così le squadre restano visibili (sull'iPad Air nulla cambia) */
 @media (max-width:1020px){.clkt{font-size:var(--fs-42);padding-top:var(--space-4)}}
-/* card accorciata sopra i quadrati del cronometro (1.35.3-dev.12): l'avviso dei giocatori da far entrare torna a tutta larghezza */
-.live.clk>.tA.clkpad>.reminder{margin-left:0}
-.live.clk>.tB.clkpad>.reminder{margin-right:0}
+/* cella vuota al posto della zona coperta dal quadrato del cronometro (1.35.3-dev.14) */
+.clkhole{visibility:hidden;pointer-events:none}
 /* onde e bordo rosso anche attorno al tabellone mentre il cronometro corre (1.35.3-dev.13), sincronizzati con i quadrati */
 .live.clk .scorebox{position:relative;z-index:3}
 .live.clkrun .scorebox{box-shadow:inset 0 0 0 5px var(--crit)}
