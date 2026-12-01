@@ -2193,3 +2193,40 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 .sav-aonb.is-on{background:var(--action);border-color:var(--action);color:var(--on-action)}
 .sav-aonb:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
 @media (max-width:560px){.sav-aor{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 1.35.3-dev.4 (Diego, 2026-12-01) */
+/* Inverti le panchine sopra le due squadre, al centro */
+.sav-rtwo{position:relative}
+.sav-rtwo>.sav-rbenchb{position:absolute;left:50%;top:var(--space-16);transform:translateX(-50%);z-index:2;box-shadow:var(--shadow-dialog)}
+.sav-rteam{will-change:transform}
+/* maglie degli avversari: scelta nel colore della squadra */
+.sav-aonb.is-on{background:var(--oc);border-color:var(--ob);color:var(--oi)}
+/* cambio: in luce chi entra e chi è in campo, il resto rabbuiato */
+.sav-ron.is-lit,.sav-rbch.is-lit{position:relative;z-index:5}
+.sav-ron.is-lit{background:var(--surface);box-shadow:0 0 0 6px var(--surface)}
+/* chiusura del quarto: pulsanti sulla stessa riga */
+.sheet.sav-rqdlg{width:min(640px,calc(100vw - 32px));max-width:none}
+.sav-rqrow{flex-wrap:nowrap}.sav-rqrow .btn{white-space:nowrap}
+/* pagina PRO: card su tutta la larghezza con la miniatura dell'andamento */
+.sav-ankpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container sp (max-width:1099px){.sav-ankpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container sp (max-width:419px){.sav-ankpis{grid-template-columns:minmax(0,1fr)}}
+.sav-ankr{display:flex;align-items:center;gap:var(--space-12);flex-wrap:wrap;min-width:0}
+.sav-ankr .sav-ankb{flex:none}
+.sav-anspk{flex:1 1 90px;min-width:90px;max-width:220px;height:36px;display:block}
+.sav-anspk path{fill:none;stroke:var(--primary);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sav-anspk circle{fill:var(--primary)}
+.sav-anspk.is-empty{height:auto;font-size:var(--fs-11);color:var(--muted)}
+/* campo al centro, comandi sopra */
+.sav-anfld .sav-ancw{margin-inline:auto;width:100%}
+.sav-anfld .sav-anctl{justify-content:center}
+/* tendina dei tipi a scelta multipla */
+.sav-andd{position:relative}
+.sav-andds{height:36px;border:1.5px solid var(--field-border);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-13);font-weight:600;padding:0 8px;width:100%;min-width:120px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-transform:none;letter-spacing:0;cursor:pointer}
+.sav-andds>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sav-andds:disabled{opacity:.5;cursor:default}
+.sav-anddm{position:absolute;top:100%;left:0;z-index:20;margin-top:4px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow-dialog);display:flex;flex-direction:column;min-width:230px;padding:4px}
+.sav-anddm button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;font:inherit;font-size:var(--fs-14);font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;cursor:pointer;padding:0 10px;text-align:left}
+.sav-anddm i{width:20px;height:20px;border:1.5px solid var(--line-strong);display:grid;place-items:center;flex:none}
+.sav-anddm [aria-checked="true"] i{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.sav-anddm i svg{width:14px;height:14px}
