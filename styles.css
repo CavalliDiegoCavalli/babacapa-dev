@@ -881,11 +881,18 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .clked-f{display:flex;gap:var(--space-8)}
 .clked-f .btn{flex:1;padding:0 var(--space-8);font-size:var(--fs-13)}
 .live.clk{position:relative}
-.live.clk>.team{border-color:transparent;box-shadow:none}
+.live.clk{--clk-s:clamp(80px,min(17.5vh,12.2vw),160px)}   /* quadrati adattivi allo schermo: 144 px sull'iPad Air (Diego, 2026-12-01) */
+.live.clk>.team:not(.pdt){border-color:transparent;box-shadow:none;position:relative;z-index:1}   /* bordo e ombra disegnati da .clkln e .clkbg */
+.clkbg,.clkln{position:absolute;pointer-events:none;overflow:visible}
+.clkbg{z-index:0;filter:drop-shadow(0 1px 2px rgba(20,32,43,.06)) drop-shadow(0 1px 1px rgba(20,32,43,.04))}
+.clkbg path{fill:var(--surface)}
+.clkln{z-index:2}
+.clkln path{fill:none;stroke:var(--line);stroke-width:1}
+:root[data-theme="dark"] .clkbg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .live.clk>.team.clkpad{padding-bottom:var(--clk-n,156px)}
 .live.clk>.tA>.reminder{margin-left:calc(var(--clk-n,156px) - var(--space-12))}
 .live.clk>.tB>.reminder{margin-right:calc(var(--clk-n,156px) - var(--space-12))}
-.clkc{position:absolute;bottom:clamp(var(--space-8),1.4vh,var(--space-12));width:144px;height:144px;box-sizing:border-box;border-radius:var(--radius-lg);background:var(--scorebox);border:5px solid var(--scorebox);padding:0;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clkc{position:absolute;bottom:clamp(var(--space-8),1.4vh,var(--space-12));width:var(--clk-s,144px);height:var(--clk-s,144px);box-sizing:border-box;border-radius:var(--radius-lg);background:var(--scorebox);border:5px solid var(--scorebox);padding:0;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .clkc.l{left:clamp(var(--space-8),1.4vh,var(--space-12))}
 .clkc.r{right:clamp(var(--space-8),1.4vh,var(--space-12))}
 .clkc:active{transform:scale(.97)}
@@ -901,5 +908,4 @@ input.agp-d.miss::placeholder{color:var(--crit)}
    e il titolo a sinistra si accorcia (1.35.3-dev.10) */
 .appbar.live-bar{grid-template-columns:minmax(0,1fr) auto auto}
 /* cronometro su schermi bassi o stretti: quadrati più piccoli e cifre ridotte, così le squadre restano visibili (sull'iPad Air nulla cambia) */
-@media (max-height:700px){.clkc{width:96px;height:96px}}
 @media (max-width:1020px){.clkt{font-size:var(--fs-42);padding-top:var(--space-4)}}
