@@ -275,3 +275,9 @@
   .mgx--tabs .mgx-main{gap:var(--space-16)}
   .mgx--fix .mgx-main .mgx-tabs.seg{position:sticky;top:0;z-index:5;max-width:none;background:var(--mgx-page-bg,var(--surface))}
 }
+/* SP-IN (2026-12-01, 1.35.3-dev.6, Diego): nella pagina della squadra su PC, scorrendo gli atleti, l'intestazione delle
+   colonne si ferma sotto la barra dei tab (--mgx-tabh, la misura l'app); la riga sotto è un'ombra perché con
+   border-collapse il bordo di una cella ferma non resta disegnato */
+@container mgx (min-width:900px){
+  .mgx--fix .mgx-main .mgx-ath thead th{position:sticky;top:var(--mgx-tabh,0px);z-index:4;background:var(--mgx-page-bg,var(--surface));border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+}
