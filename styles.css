@@ -912,3 +912,7 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 /* card accorciata sopra i quadrati del cronometro (1.35.3-dev.12): l'avviso dei giocatori da far entrare torna a tutta larghezza */
 .live.clk>.tA.clkpad>.reminder{margin-left:0}
 .live.clk>.tB.clkpad>.reminder{margin-right:0}
+/* onde e bordo rosso anche attorno al tabellone mentre il cronometro corre (1.35.3-dev.13), sincronizzati con i quadrati */
+.live.clk .scorebox{position:relative;z-index:3}
+.live.clkrun .scorebox{box-shadow:inset 0 0 0 5px var(--crit)}
+.scorebox>.clkw{inset:0}
