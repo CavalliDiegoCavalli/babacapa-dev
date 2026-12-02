@@ -857,7 +857,7 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .tob-bar{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-4);height:4px;border-radius:var(--radius-xs);background:var(--sunk);overflow:hidden}
 .tob-bar i{display:block;height:100%;background:var(--primary);transform-origin:left center;transition:transform .2s linear}
 .tob-w{position:absolute;inset:0;pointer-events:none}
-.tob-w i{position:absolute;inset:0;border:3px solid var(--crit);border-radius:var(--radius-md);opacity:0}
+.tob-w i{position:absolute;inset:0;border:5px solid transparent;border-radius:var(--radius-md)}
 .tob.ring{background:var(--crit-fill);border-color:var(--crit-fill);color:var(--on-fill);animation:tobsh .9s ease-in-out infinite}
 .tob.ring .tob-l small{color:var(--on-fill)}
 .tob.ring .tob-bar{visibility:hidden}
@@ -865,17 +865,22 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .tob.ring .tob-w i{animation:tobw 1.5s ease-out infinite}
 .tob.ring .tob-w i:nth-child(2){animation-delay:.5s}
 .tob.ring .tob-w i:nth-child(3){animation-delay:1s}
-@keyframes tobw{0%{inset:0;opacity:0}6%{opacity:.85}100%{inset:-36px -64px;opacity:0;border-radius:var(--radius-xl)}}
+/* sveglia: onde spesse come quelle del cronometro e intensità nel colore del bordo, come le onde del cronometro (1.35.3-dev.19) */
+@keyframes tobw{0%{inset:0;border-color:var(--crit)}100%{inset:-36px -64px;border-color:color-mix(in srgb,var(--crit) 0%,transparent);border-radius:var(--radius-xl)}}
 @keyframes tobsh{0%,48%,100%{transform:none}4%{transform:translateX(-5px) rotate(-1.5deg)}8%{transform:translateX(5px) rotate(1.5deg)}12%{transform:translateX(-5px) rotate(-1.5deg)}16%{transform:translateX(5px) rotate(1.5deg)}20%{transform:translateX(-4px) rotate(-1deg)}24%{transform:translateX(4px) rotate(1deg)}28%{transform:translateX(-3px)}32%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tob.ring{animation:none}.tob.ring .tob-w i{animation-duration:3s}}
 /* Time out sopra il cronometro (1.35.3-dev.15, tavola D2): referto rabbuiato e bloccato finché il banner c'è */
 #tobsh{position:fixed;inset:0;z-index:39;background:rgba(8,14,20,.55)}
 .tob.onclk{right:auto;margin:0;max-width:calc(100vw - 16px)}
 /* ================= Cronometro di gara (1.35.3-dev.10, proposta 1 della tela) ================= */
-.clkt{border:none;background:none;padding:0;color:var(--brand-orange);font-family:var(--font-display);font-stretch:var(--display-w);font-weight:800;font-size:var(--fs-60);line-height:.95;font-variant-numeric:tabular-nums;cursor:pointer;margin-top:var(--space-4);border-top:1px solid color-mix(in srgb,var(--on-fill) 18%,transparent);padding-top:var(--space-8);width:100%}
+.clkt{border:none;background:none;padding:0;color:var(--brand-orange);font-family:var(--font-mono);font-stretch:normal;font-weight:700;font-size:var(--fs-60);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;cursor:pointer;margin-top:var(--space-4);border-top:1px solid color-mix(in srgb,var(--on-fill) 18%,transparent);padding-top:var(--space-8);width:100%}
 .clkt.run{color:var(--on-fill)}
 .clkt.end{color:color-mix(in srgb,var(--crit) 55%,var(--on-fill))}
-.clks{font-size:var(--fs-11);font-weight:700;letter-spacing:.08em;opacity:.8;text-align:center}
+/* cifre e sottotitoli come il punteggio (Diego, 2026-12-02, 1.35.3-dev.19): cifre in JetBrains Mono come il punteggio, sottotitoli
+   (quarto e parziale, tempo di gioco) come i nomi sopra il punteggio, numeri in mono */
+.clks{font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;text-align:center}
+.live .scorebox>.partial{font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.clks .mono,.live .scorebox>.partial .mono{letter-spacing:0;font-variant-numeric:tabular-nums}
 .clked{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-12);display:flex;flex-direction:column;gap:var(--space-8)}
 .clked b{font-size:var(--fs-14)}
 .clked-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
@@ -896,15 +901,17 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .clkc.r{right:clamp(var(--space-8),1.4vh,var(--space-12))}
 .clkc:active{transform:scale(.97)}
 .clkw{position:absolute;inset:-5px;pointer-events:none;display:none}
-.clkw i{position:absolute;inset:0;border:5px solid var(--crit);border-radius:var(--radius-lg);opacity:0;animation:clkw 2.8s ease-out infinite}
+.clkw i{position:absolute;inset:0;border:5px solid transparent;border-radius:var(--radius-lg);animation:clkw 2.8s ease-out infinite}
 .clkw i{animation-delay:var(--clk-ph,0ms)}
 .clkw i:nth-child(2){animation-delay:calc(var(--clk-ph,0ms) + .7s)}
 .clkw i:nth-child(3){animation-delay:calc(var(--clk-ph,0ms) + 1.4s)}
 .live.clkrun .clkc{border-color:var(--crit)}
 .live.clkrun .clkw{display:block}
-/* WebKit (iPad): a ogni nuovo giro l'opacità riparte subito mentre il bordo resta per un istante a fine corsa, e l'onda compariva
-   piena e larga (Diego, 2026-12-02); l'onda parte trasparente e sale in ~0,1 s, così quell'istante non si vede (1.35.3-dev.18) */
-@keyframes clkw{0%{inset:0;opacity:0}4%{opacity:.9}57%,100%{inset:-40px;opacity:0;border-radius:32px}}
+/* Onde senza la linea piena a fine corsa (Diego, 2026-12-02, 1.35.3-dev.19). Su WebKit l'opacità gira sul compositore e il bordo
+   (inset) sul filo principale: dal secondo giro i due andavano fuori passo e l'onda tornava piena mentre era ancora larga (la
+   dev.18 non bastava). Ora l'intensità è il colore del bordo: colore e misura si calcolano insieme, nello stesso fotogramma, e
+   ogni onda parte piena dal bordo e si dissolve allargandosi. */
+@keyframes clkw{0%{inset:0;border-color:var(--crit)}57%,100%{inset:-40px;border-radius:32px;border-color:color-mix(in srgb,var(--crit) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.clkw i{animation-duration:5.6s}}
 /* barra della gara: con l'interruttore del tema (1.35.3-dev.9) la colonna di destra copriva il 4Q; ora prende lo spazio che le serve
    e il titolo a sinistra si accorcia (1.35.3-dev.10) */
