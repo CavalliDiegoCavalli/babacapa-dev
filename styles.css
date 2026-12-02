@@ -897,8 +897,9 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .clkc:active{transform:scale(.97)}
 .clkw{position:absolute;inset:-5px;pointer-events:none;display:none}
 .clkw i{position:absolute;inset:0;border:5px solid var(--crit);border-radius:var(--radius-lg);opacity:0;animation:clkw 2.8s ease-out infinite}
-.clkw i:nth-child(2){animation-delay:.7s}
-.clkw i:nth-child(3){animation-delay:1.4s}
+.clkw i{animation-delay:var(--clk-ph,0ms)}
+.clkw i:nth-child(2){animation-delay:calc(var(--clk-ph,0ms) + .7s)}
+.clkw i:nth-child(3){animation-delay:calc(var(--clk-ph,0ms) + 1.4s)}
 .live.clkrun .clkc{border-color:var(--crit)}
 .live.clkrun .clkw{display:block}
 @keyframes clkw{0%{inset:0;opacity:.9}57%,100%{inset:-40px;opacity:0;border-radius:32px}}
@@ -939,3 +940,6 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 @media (max-width:1020px){.live .center>.ftbtn,.live.clk .center>.ftbtn{width:auto;height:36px;margin:0;align-self:flex-start;padding:0 var(--space-12)}}
 /* panchina a 4 per fila: "non ancora entrato" va su due righe, interlinea stretta per non allungare le tessere */
 .bench .tile .nf{line-height:1.1}
+/* tastiera aperta in una finestra (1.35.3-dev.17): la finestra si centra nello spazio sopra la tastiera, il resto non si muove */
+.ov.kbup{bottom:var(--ovkb,0px)}
+.ov.kbup>.sheet{max-height:calc(100% - var(--space-16))}
