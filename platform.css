@@ -453,6 +453,9 @@ a.alink2{color:var(--ink);text-decoration:none}
 /* Pagine di gestione "Almanacco" (2026-10-21): avvisi sopra il componente, che è a tutta larghezza */
 .wrap-mgx>.mgx-pre{width:min(1200px,100% - 2 * var(--space-16));margin:var(--space-16) auto 0;display:flex;flex-direction:column;gap:var(--space-12)}
 .wrap-mgx>.mgx-pre:empty{display:none}
+/* pagine della squadra e dell'atleta su tablet e PC (Diego, 2026-12-02, 1.35.3-dev.22): il piè di pagina sta nella finestra
+   ma con il minimo di spazio, così le colonne che scorrono restano più alte */
+@container sp (min-width:900px){.wrap-mgx:has(.mgx--fix){padding-bottom:var(--space-4)}.wrap-mgx:has(.mgx--fix)>.legal{margin:0;padding:var(--space-4) var(--space-16)}}
 .ep-more{width:100%;max-width:840px;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-24);padding:var(--space-24) var(--space-20) 0}
 .ep-msgs{display:flex;flex-direction:column;gap:var(--space-12)}
 .ep-sec{display:flex;flex-direction:column;gap:var(--space-12);padding-top:var(--space-24);border-top:1px solid var(--line)}
