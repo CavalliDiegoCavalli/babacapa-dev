@@ -848,25 +848,28 @@ input.agp-d.miss::placeholder{color:var(--crit)}
   display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:var(--space-12);padding:var(--space-8) var(--space-16) var(--space-12) var(--space-8);
   background:var(--surface);color:var(--ink);border:2px solid var(--line-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-3);
   font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,border-color .25s,color .25s}
-.tob-sw{align-self:stretch;border-radius:var(--radius-xs);background:var(--A)}
-.tob.tB .tob-sw{background:var(--B)}
+.tob-sw{align-self:stretch;border-radius:var(--radius-xs);background:var(--tob-ink)}
 .tob-l{display:flex;flex-direction:column;min-width:0}
-.tob-l small{font-size:var(--fs-12);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* scritte e cifre come il tabellone (1.35.3-dev.20): etichetta come i nomi sopra il punteggio, secondi in JetBrains Mono */
+.tob-l small{font-size:var(--fs-12);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .tob-l b{font-size:var(--fs-17);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tob-n{font-family:var(--font-display);font-stretch:var(--display-w);font-weight:800;font-size:var(--fs-42);line-height:1;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
-.tob-bar{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-4);height:4px;border-radius:var(--radius-xs);background:var(--sunk);overflow:hidden}
-.tob-bar i{display:block;height:100%;background:var(--primary);transform-origin:left center;transition:transform .2s linear}
+.tob-n{font-family:var(--font-mono);font-stretch:normal;font-weight:700;font-size:var(--fs-42);line-height:1;letter-spacing:-.04em;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.tob-bar{position:absolute;left:var(--space-8);right:var(--space-8);bottom:var(--space-4);height:4px;border-radius:var(--radius-xs);background:color-mix(in srgb,var(--tob-ink) 30%,transparent);overflow:hidden}
+.tob-bar i{display:block;height:100%;background:var(--tob-ink);transform-origin:left center;transition:transform .2s linear}
 .tob-w{position:absolute;inset:0;pointer-events:none}
 .tob-w i{position:absolute;inset:0;border:5px solid transparent;border-radius:var(--radius-md)}
-.tob.ring{background:var(--crit-fill);border-color:var(--crit-fill);color:var(--on-fill);animation:tobsh .9s ease-in-out infinite}
-.tob.ring .tob-l small{color:var(--on-fill)}
+/* banner nel colore della squadra che l'ha chiamato (Diego, 2026-12-02, 1.35.3-dev.20, tavola D3) */
+.tob{background:var(--tob-c,var(--surface));border-color:var(--tob-c,var(--line-strong));color:var(--tob-ink,var(--ink))}
+/* fine del time out: bianco, bordo, striscia e onde nel colore della squadra, scossa della sveglia */
+.tob.ring{background:var(--on-fill);border-color:var(--tob-c);color:var(--scorebox);animation:tobsh .9s ease-in-out infinite}
+.tob.ring .tob-l small{color:color-mix(in srgb,var(--scorebox) 65%,var(--on-fill))}
 .tob.ring .tob-bar{visibility:hidden}
-.tob.ring .tob-sw{background:var(--on-fill)}
+.tob.ring .tob-sw{background:var(--tob-c)}
 .tob.ring .tob-w i{animation:tobw 1.5s ease-out infinite}
 .tob.ring .tob-w i:nth-child(2){animation-delay:.5s}
 .tob.ring .tob-w i:nth-child(3){animation-delay:1s}
-/* sveglia: onde spesse come quelle del cronometro e intensità nel colore del bordo, come le onde del cronometro (1.35.3-dev.19) */
-@keyframes tobw{0%{inset:0;border-color:var(--crit)}100%{inset:-36px -64px;border-color:color-mix(in srgb,var(--crit) 0%,transparent);border-radius:var(--radius-xl)}}
+/* sveglia: onde spesse come quelle del cronometro, intensità nel colore del bordo (1.35.3-dev.19), colore della squadra (dev.20) */
+@keyframes tobw{0%{inset:0;border-color:var(--tob-c)}100%{inset:-36px -64px;border-color:color-mix(in srgb,var(--tob-c) 0%,transparent);border-radius:var(--radius-xl)}}
 @keyframes tobsh{0%,48%,100%{transform:none}4%{transform:translateX(-5px) rotate(-1.5deg)}8%{transform:translateX(5px) rotate(1.5deg)}12%{transform:translateX(-5px) rotate(-1.5deg)}16%{transform:translateX(5px) rotate(1.5deg)}20%{transform:translateX(-4px) rotate(-1deg)}24%{transform:translateX(4px) rotate(1deg)}28%{transform:translateX(-3px)}32%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tob.ring{animation:none}.tob.ring .tob-w i{animation-duration:3s}}
 /* Time out sopra il cronometro (1.35.3-dev.15, tavola D2): referto rabbuiato e bloccato finché il banner c'è */
