@@ -593,8 +593,10 @@ body{font-stretch:100%;-webkit-font-smoothing:antialiased}
 
 .tile .nf.ok{color:var(--ok)}.tile .nf.no{color:var(--muted)}
 .tile.out .nf.no{color:var(--crit)}
-.bench{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1020px){.bench{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* panchina a 4 per fila su tablet e PC (Diego, 2026-12-02, 1.35.3-dev.16): con i 14 convocati del regolamento (8 in panchina)
+   ci stanno tutti senza scorrere; sotto 1020 px 3 per fila */
+.bench{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1020px){.bench{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* dialog del giocatore nel box della squadra */
 .pdshade{position:fixed;inset:0;background:rgba(8,14,20,.31);z-index:20}
 .team.pdt{position:relative}
@@ -935,3 +937,5 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .live.clk .center>.ftbtn{height:calc((var(--clk-n,156px) - clamp(var(--space-8),1.3vh,var(--space-12)) - 2 * clamp(var(--space-4),.9vh,var(--space-8))) / 3)}
 /* sotto 1020 px tabellone, cronologia e note stanno in riga sopra le squadre: il pulsante prende solo la sua larghezza */
 @media (max-width:1020px){.live .center>.ftbtn,.live.clk .center>.ftbtn{width:auto;height:36px;margin:0;align-self:flex-start;padding:0 var(--space-12)}}
+/* panchina a 4 per fila: "non ancora entrato" va su due righe, interlinea stretta per non allungare le tessere */
+.bench .tile .nf{line-height:1.1}
