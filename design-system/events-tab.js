@@ -123,6 +123,17 @@
     </span>`;   /* SP-IN (2026-11-17, 1.34.8): flag = avviso (i) della gara, es. "Rinviata" */
   }
   function typeChip(it) { return it.type ? `<span class="evx-type"><span>${esc(TYPES[it.type] || it.type)}</span></span>` : ''; }
+  /* SP-IN (Diego, 2026-12-02, 1.35.3-dev.23, proposta A della tela https://claude.ai/artifact/7zmLs7J8HG2bsnedy7ZfpC):
+     tipo in un'etichetta piena nel suo colore con accanto giornata o girone, sotto il nome della competizione (non le squadre,
+     già nella fascia), poi il luogo; la freccia in un quadrato dice che la card apre il dettaglio */
+  function metaA(it, title, sub) {
+    const ty = it.type ? `<span class="evx-tyl"><span class="evx-tyc" style="--evx-ty:${TYCOL[it.type] || 'var(--accent)'}"><span>${esc(TYPES[it.type] || it.type)}</span></span>${sub ? `<span class="evx-round">${esc(sub)}</span>` : ''}</span>` : '';
+    return `<span class="evx-meta">${ty}<b class="evx-name">${esc(title)}</b>
+      ${it.extra ? `<span class="evx-next">${esc(it.extra)}</span>` : ''}
+      ${it.place || it.city ? `<span class="evx-place">${I.pin}<span>${esc([it.place, it.city].filter(Boolean).join(' · '))}</span></span>` : ''}
+      ${it.flag ? `<span class="evx-flag" aria-label="${esc(it.flag.label || it.flag.text)}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>${esc(it.flag.text)}</span></span>` : ''}
+    </span><span class="evx-go" aria-hidden="true">${I.chev}</span>`;
+  }
   function matchCard(it) {
     const H = it.home || {}, A = it.away || {}, C = pairColors(H, A), a = C.a, b = C.b;
     const sc = it.score && it.score.home != null;
@@ -136,13 +147,13 @@
         ${crest(H, 'evx-crest evx-crest--a', C.aRing)}${crest(A, 'evx-crest evx-crest--b', C.bRing)}
         <span class="evx-bug"><span class="evx-bug-t evx-bug-t--a"><b>${esc(abbr(H))}</b></span><span class="evx-bug-mid">${mid}</span><span class="evx-bug-t evx-bug-t--b"><b>${esc(abbr(A))}</b></span></span>
       </span>
-      <span class="evx-body">${meta(it, title)}${typeChip(it)}<span class="evx-chev">${I.chev}</span></span>`;
+      <span class="evx-body"><span class="evx-sr">${esc(title)}</span>${metaA(it, it.comp || title, it.round)}</span>`;   /* SP-IN (1.35.3-dev.23): le squadre per esteso restano nel testo della card, nascoste alla vista */
     return tag(it, 'evx-card evx-card--match', inner, ` aria-label="${esc(title + (sc ? `, ${it.score.home} a ${it.score.away}` : it.time ? ', ore ' + it.time : ''))}"`);
   }
   function stackCard(it) {
     const crests = (it.crests || []).slice(0, 5).map(t => crest(t, 'evx-mini')).join('');
     const inner = `<span class="evx-sband" aria-hidden="true"><span class="evx-sband-acc" style="background:${TYCOL[it.type] || 'var(--accent)'}"></span><span class="evx-tex"></span><span class="evx-trophy">${it.type === 'torneo' ? I.shoe : I.trophy}</span><span class="evx-minis">${crests}</span></span>
-      <span class="evx-body">${meta({ comp: it.info, extra: it.nextLine, place: it.place, city: it.city }, it.name)}${typeChip(it)}<span class="evx-chev">${I.chev}</span></span>`;
+      <span class="evx-body">${metaA({ type: it.type, extra: [it.info, it.nextLine].filter(Boolean).join(' · '), place: it.place, city: it.city }, it.name)}</span>`;
     return tag(it, 'evx-card evx-card--stack', inner);
   }
   function draftCard(it) {

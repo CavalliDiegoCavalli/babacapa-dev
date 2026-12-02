@@ -83,10 +83,20 @@ ${hoop(31.5, 150)}${hoop(528.5, 150)}${hoop(280, 12, true)}${hoop(280, 288, true
       text: 'Con <b>Aggiungi giocatore</b> scegli chi gioca tra gli atleti della squadra: la maglia arriva da Squadre e la puoi cambiare; dove manca, scrivi la seconda cifra al posto della X. Chi non è in squadra lo aggiungi con <b>Giocatore non registrato</b>.' },
     { id: 'quintetti', screen: 'prep-quintetti', target: 'quintetto', place: 'bottom', icon: 'hand',
       title: 'Formazione iniziale',
-      text: 'Tocca i 6 giocatori che iniziano. I requisiti in campo diventano verdi man mano; sul referto la formazione iniziale sarà cerchiata in rosso.' },
+      text: 'Tocca i 6 giocatori che iniziano: i requisiti in campo diventano verdi man mano. Poi <b>Inizia la gara · 1° quarto</b> e conferma il riconoscimento dei giocatori; sul referto la formazione iniziale sarà cerchiata in rosso.' },   // SP-IN (2026-12-02, 1.35.3-dev.23): conferma all'inizio
     { id: 'tocco', screen: 'live', target: 'giocatore-in-campo', place: 'right', icon: 'hand',
       title: 'Un tocco per ogni azione',
       text: 'Tocca un giocatore <b>In campo</b> per segnare tiri, canestri e falli. Tocca un giocatore in <b>Panchina</b> per farlo entrare.' },
+    /* SP-IN (Diego, 2026-12-02, 1.35.3-dev.23, tela https://claude.ai/artifact/R2xqqPc7FbM4x5Dupr829E): cronometro, time out e note */
+    { id: 'cronometro', screen: 'live', target: 'cronometro', place: 'bottom', icon: 'flag',
+      title: 'Il cronometro',
+      text: 'Il tempo del quarto è nel tabellone: tocca le cifre per impostarlo, avvia e metti in pausa con i quadrati negli angoli in basso (da computer anche con la barra spaziatrice). Ogni azione si segna con il tempo di gioco.' },
+    { id: 'timeout', screen: 'live', target: 'time-out', place: 'top', icon: 'flag',
+      title: 'Time out',
+      text: '<b>Time out</b> fa partire il conto alla rovescia di 60 secondi nei colori della squadra; a zero suona la sveglia. Si chiude toccandolo.' },
+    { id: 'note', screen: 'live', target: 'note-piede', place: 'top', icon: 'doc',
+      title: 'Le note',
+      text: 'Con <b>Note a piè di pagina</b> scrivi le note della gara in fondo al referto; quelle di una squadra le scrivi da Note nella sua colonna. Con la luna e il sole in alto cambi il tema.' },
     { id: 'correggi', screen: 'live', target: 'cronologia', place: 'right', icon: 'undo',
       title: 'Hai sbagliato? Si corregge',
       text: 'Ogni azione finisce in <b>Cronologia</b> con il quarto, l’ora e il punteggio. Subito dopo, <b>Annulla</b> la toglie; più tardi <b>Correggi</b> la modifica o la toglie, con chi chiede la correzione. Il referto si aggiorna da solo.' },
@@ -95,7 +105,7 @@ ${hoop(31.5, 150)}${hoop(528.5, 150)}${hoop(280, 12, true)}${hoop(280, 288, true
       text: 'A ogni sirena tocca <b>Chiudi</b> il quarto e scegli la formazione del quarto successivo. In <b>Referto</b> vedi in ogni momento il modulo ufficiale. Dopo il 4° quarto controlli il punteggio e chiudi il referto.' },   // SP-IN (2026-11-18): Chiudi referto
     { id: 'firme', screen: 'firme', target: 'firme', place: 'left', icon: 'doc',
       title: 'Le firme',
-      text: 'Firmano gli arbitri, il refertista, il cronometrista e, per ogni squadra, l’allenatore (o il vice, o il capitano). <b>Tocca per firmare</b>, firma con il dito e conferma; chi è registrato può anche convalidare dal proprio telefono. <b>Carica la versione aggiornata</b> quando vuoi: con tutte le firme, Fine carica la versione definitiva.' },   // SP-IN (2026-11-18): firma telematica
+      text: 'Firmano gli arbitri, il refertista, il cronometrista e, per ogni squadra, l’allenatore (o il vice, o il capitano). <b>Tocca per firmare</b>, firma con il dito e conferma; chi è registrato può anche convalidare dal proprio telefono. <b>Carica la versione aggiornata</b> quando vuoi: con tutte le firme, Fine carica la versione definitiva. Per chi firma a distanza scegli Telematica: riceve la richiesta in Notifiche; Sollecita la ricorda, Forza la chiusura chiude senza tutte le firme.' },   // SP-IN (2026-11-18): firma telematica
     { id: 'caricamento', screen: 'consegna', target: 'consegna', place: 'bottom', icon: 'check',
       title: 'Fine e caricamento',   // SP-IN (2026-11-18): firma telematica
       text: 'Con la versione definitiva lo <b>Stato</b> mostra referto chiuso, firme, PDF salvato sul dispositivo e invio alla piattaforma. Senza rete resta <b>In coda per la piattaforma</b> e parte da solo quando torna la connessione.' }

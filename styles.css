@@ -959,3 +959,14 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .ov.kbup{bottom:var(--ovkb,0px)}
 @media (prefers-reduced-motion:reduce){.ov{transition:none}}
 .ov.kbup>.sheet{max-height:calc(100% - var(--space-16))}
+
+/* Live offline del refertista (Diego, 2026-12-02, 1.35.3-dev.23, tavole D1-D3): in alto a sinistra sopra il nome della gara,
+   a destra della freccia indietro; non blocca i tocchi */
+.lvoff{position:fixed;z-index:1200;top:calc(env(safe-area-inset-top,0px) + 6px);left:calc(env(safe-area-inset-left,0px) + 72px);width:min(332px,calc(100vw - 88px));min-height:48px;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-8);padding:var(--space-4) var(--space-8);background:var(--crit-fill);color:var(--on-fill);border-radius:var(--radius-md);box-shadow:0 8px 22px rgb(20 32 43 / .35);pointer-events:none;font-family:var(--body)}
+.lvoff-dot{position:relative;flex:none;width:24px;height:24px;display:grid;place-items:center}
+.lvoff-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.lvoff-dot i{position:absolute;inset:0;border-radius:50%;border:3px solid currentColor;animation:lvoffr 1.6s ease-out infinite}
+@keyframes lvoffr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lvoff-dot i{animation:none;opacity:0}}
+.lvoff-t{flex:1;min-width:0;font-size:var(--fs-12);line-height:1.2}
+.lvoff-s{flex:none;padding:var(--space-2) var(--space-4);background:rgb(0 0 0 / .25);font:700 var(--fs-13) var(--mono)}

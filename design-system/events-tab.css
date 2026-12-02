@@ -159,6 +159,14 @@
 .evx-type{flex:none;padding:3px 8px;border:1.5px solid var(--line-strong);transform:skewX(-10deg)}
 .evx-type>span{display:block;transform:skewX(10deg);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .evx-chev{flex:none;color:var(--muted);display:grid}
+/* SP-IN (Diego, 2026-12-02, 1.35.3-dev.23): proposta A, tipo pieno nel suo colore e freccia in un quadrato */
+.evx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.evx-tyl{display:flex;align-items:center;gap:var(--space-8);min-width:0}
+.evx-tyc{flex:none;padding:1px 9px;background:var(--evx-ty);color:var(--accent-ink);transform:skewX(-10deg)}
+.evx-tyc>span{display:block;transform:skewX(10deg);font-family:var(--font-display);font-weight:900;font-stretch:62%;font-style:italic;text-transform:uppercase;font-size:var(--fs-13);line-height:1.35}
+.evx-round{min-width:0;font-size:var(--fs-12);font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evx-go{flex:none;display:grid;place-items:center;width:36px;height:36px;background:var(--scorebox);color:var(--on-stage);transform:skewX(-10deg)}
+.evx-go svg{width:18px;height:18px;stroke-width:3;transform:skewX(10deg)}
 .evx-chev svg{width:18px;height:18px}
 
 /* tornei e campionati: fascia scura con trofeo e stemmi, effetto "mazzo" */
