@@ -339,16 +339,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* gara e firme: dimensioni proporzionali all'altezza */
 .live{gap:clamp(var(--space-8),1.4vh,var(--space-12));padding:clamp(var(--space-8),1.4vh,var(--space-12))}
-.team{gap:clamp(var(--space-4),1vh,var(--space-12));padding:clamp(var(--space-8),1.3vh,var(--space-12));overflow:hidden auto;overscroll-behavior:contain}
+.team{--tpad:clamp(var(--space-8),1.3vh,var(--space-12));gap:clamp(var(--space-4),1vh,var(--space-12));padding:var(--tpad);overflow:hidden auto;overscroll-behavior:contain}
 
 
 
 
 .oncourt{gap:clamp(var(--space-4),1vh,var(--space-8))}.bench{gap:clamp(var(--space-4),.9vh,var(--space-8))}
 .thead .tbtn{height:clamp(38px,5.4vh,44px)}
-/* Note della squadra sotto Panchina (2026-10-25) */
-.thead .tbcol{display:flex;flex-direction:column;gap:var(--space-4)}
-.thead .tbcol .tbtn{height:clamp(30px,4.2vh,36px);justify-content:center}
 .tnote .ndot{width:8px;height:8px;border-radius:var(--radius-round);background:var(--primary);display:inline-block}
 .ntlist{list-style:none;margin:0;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-8);max-height:46vh;overflow-y:auto}
 .ntlist li{display:flex;flex-direction:column;gap:var(--space-4)}
@@ -722,8 +719,8 @@ body{font-stretch:100%;-webkit-font-smoothing:antialiased}
 .der button{height:30px}
 /* firma dell'allenatore sulla lista: come le firme di fine partita */
 /* dialog della panchina: il pulsante resta in luce come la card del giocatore */
-.thead .tbtn.hl{position:relative;z-index:30;background:var(--surface);box-shadow:0 0 0 4px var(--A),0 10px 30px rgba(0,0,0,.35)}
-.tB .thead .tbtn.hl{box-shadow:0 0 0 4px var(--B),0 10px 30px rgba(0,0,0,.35)}
+.tfoot .tbtn.hl{position:relative;z-index:30;background:var(--surface);box-shadow:0 0 0 4px var(--A),0 10px 30px rgba(0,0,0,.35)}
+.tB .tfoot .tbtn.hl{box-shadow:0 0 0 4px var(--B),0 10px 30px rgba(0,0,0,.35)}
 .pd.pb .ac small{white-space:normal;text-align:center;line-height:1.15}
 @media (min-width:1021px) and (max-width:1199px){.rsqg{grid-template-columns:minmax(0,1fr) 270px}.sqmain .prow .seg button{padding:0 var(--space-8)}}
 @container (min-width:660px) and (max-width:760px){.sqmain .prow{grid-template-columns:44px minmax(90px,1fr) 64px 64px 82px 176px 24px;gap:var(--space-4)}.sqmain .prow .der button{padding:0 var(--space-4);font-size:var(--fs-11)}.sqmain .prow input.nn{font-size:var(--fs-17)}}
@@ -869,6 +866,9 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 @keyframes tobw{0%{inset:0;opacity:.85}100%{inset:-36px -64px;opacity:0;border-radius:var(--radius-xl)}}
 @keyframes tobsh{0%,48%,100%{transform:none}4%{transform:translateX(-5px) rotate(-1.5deg)}8%{transform:translateX(5px) rotate(1.5deg)}12%{transform:translateX(-5px) rotate(-1.5deg)}16%{transform:translateX(5px) rotate(1.5deg)}20%{transform:translateX(-4px) rotate(-1deg)}24%{transform:translateX(4px) rotate(1deg)}28%{transform:translateX(-3px)}32%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tob.ring{animation:none}.tob.ring .tob-w i{animation-duration:3s}}
+/* Time out sopra il cronometro (1.35.3-dev.15, tavola D2): referto rabbuiato e bloccato finché il banner c'è */
+#tobsh{position:fixed;inset:0;z-index:39;background:rgba(8,14,20,.55)}
+.tob.onclk{right:auto;margin:0;max-width:calc(100vw - 16px)}
 /* ================= Cronometro di gara (1.35.3-dev.10, proposta 1 della tela) ================= */
 .clkt{border:none;background:none;padding:0;color:var(--brand-orange);font-family:var(--font-display);font-stretch:var(--display-w);font-weight:800;font-size:var(--fs-60);line-height:.95;font-variant-numeric:tabular-nums;cursor:pointer;margin-top:var(--space-4);border-top:1px solid color-mix(in srgb,var(--on-fill) 18%,transparent);padding-top:var(--space-8);width:100%}
 .clkt.run{color:var(--on-fill)}
@@ -889,9 +889,6 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .clkln{z-index:2}
 .clkln path{fill:none;stroke:var(--line);stroke-width:1}
 :root[data-theme="dark"] .clkbg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
-.live.clk>.team.clkpad{padding-bottom:var(--clk-n,156px)}
-.live.clk>.tA>.reminder{margin-left:calc(var(--clk-n,156px) - var(--space-12))}
-.live.clk>.tB>.reminder{margin-right:calc(var(--clk-n,156px) - var(--space-12))}
 .clkc{position:absolute;bottom:clamp(var(--space-8),1.4vh,var(--space-12));width:var(--clk-s,144px);height:var(--clk-s,144px);box-sizing:border-box;border-radius:var(--radius-lg);background:var(--scorebox);border:5px solid var(--scorebox);padding:0;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .clkc.l{left:clamp(var(--space-8),1.4vh,var(--space-12))}
 .clkc.r{right:clamp(var(--space-8),1.4vh,var(--space-12))}
@@ -909,9 +906,32 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .appbar.live-bar{grid-template-columns:minmax(0,1fr) auto auto}
 /* cronometro su schermi bassi o stretti: quadrati più piccoli e cifre ridotte, così le squadre restano visibili (sull'iPad Air nulla cambia) */
 @media (max-width:1020px){.clkt{font-size:var(--fs-42);padding-top:var(--space-4)}}
-/* cella vuota al posto della zona coperta dal quadrato del cronometro (1.35.3-dev.14) */
-.clkhole{visibility:hidden;pointer-events:none}
 /* onde e bordo rosso anche attorno al tabellone mentre il cronometro corre (1.35.3-dev.13), sincronizzati con i quadrati */
 .live.clk .scorebox{position:relative;z-index:3}
 .live.clkrun .scorebox{box-shadow:inset 0 0 0 5px var(--crit)}
 .scorebox>.clkw{inset:0}
+/* Card delle squadre della proposta D (Diego, 2026-12-02, 1.35.3-dev.15): nel piede della L, accanto al quadrato del cronometro,
+   Time out, Autocanestro e infrazioni panchina e Note, centrati nello spazio libero (stesso margine verso il quadrato e verso il
+   bordo); in campo resta fermo e scorre solo la panchina, che finisce sopra la linea del quadrato. Il testo lungo diventa "Panchina"
+   quando nel pulsante non ci sta su una riga. Note a piè di pagina sotto la cronologia, in basso alla pari delle Note delle squadre. */
+.team>.thead,.team>.reminder,.tbody>.comp,.tbody>.ocw{flex:none}
+.tbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:inherit;overflow-y:auto;overscroll-behavior:contain;
+  margin:0 calc(-1 * var(--tpad));padding:0 var(--tpad) var(--space-8)}
+.tbody.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent)}
+.tbody>.bwrap{flex:1 1 auto;min-height:clamp(84px,13vh,110px)}
+.bsc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.bsc.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent)}
+.tfoot{flex:none;display:flex;flex-direction:column;gap:var(--space-8)}
+.tfoot .tbtn{justify-content:center;min-height:0;font-size:var(--fs-13)}
+.tfoot .tobox{margin-left:var(--space-4)}
+.tbp{display:block;width:100%;container-type:inline-size;white-space:nowrap;overflow:hidden}
+.tbp .s{display:none}
+@container (max-width:16.8em){.tbp .l{display:none}.tbp .s{display:inline}}
+.live.clk>.team>.tfoot{height:calc(var(--clk-n,156px) - var(--tpad));gap:clamp(var(--space-4),.9vh,var(--space-8))}
+.live.clk>.team>.tfoot .tbtn{flex:1 1 0;height:auto}
+.live.clk>.tA>.tfoot{margin-left:var(--clk-n,156px)}
+.live.clk>.tB>.tfoot{margin-right:var(--clk-n,156px)}
+.live .center>.ftbtn{flex:none;margin-bottom:clamp(var(--space-8),1.3vh,var(--space-12))}
+.live.clk .center>.ftbtn{height:calc((var(--clk-n,156px) - clamp(var(--space-8),1.3vh,var(--space-12)) - 2 * clamp(var(--space-4),.9vh,var(--space-8))) / 3)}
+/* sotto 1020 px tabellone, cronologia e note stanno in riga sopra le squadre: il pulsante prende solo la sua larghezza */
+@media (max-width:1020px){.live .center>.ftbtn,.live.clk .center>.ftbtn{width:auto;height:36px;margin:0;align-self:flex-start;padding:0 var(--space-12)}}
