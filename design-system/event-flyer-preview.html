@@ -29,7 +29,7 @@ const A={name:'BASKIN BERGAMO BLU',abbr:'BGB',logo:LOGO+'4960dac9-2de8-486b-be4c
 const K=SPIN.eventPoster.teamColors(H,A);
 window.FLYER={kind:'campionato',competition:'Sezione territoriale Lombardia Est · 2026/2027',
   home:Object.assign({},H,SPIN.eventFlyer.split(H.name),{color:K.a,ring:K.aRing}),away:Object.assign({},A,SPIN.eventFlyer.split(A.name),{color:K.b,ring:K.bRing}),
-  when:{day:'Domenica',date:'15 · 11 · 26',time:'9:00'},venue:{name:'PalaLemine',address:'Via Montale 24, Almenno San Bartolomeo (BG)'},androidSoon:true};
+  when:{day:'Domenica',date:'15 · 11 · 26',time:'9:00'},venue:{name:'PalaLemine',address:'Via Montale 24, Almenno San Bartolomeo (BG)'}};
 window.FLYER_DONE=SPIN.eventFlyer.draw(document.getElementById('cv'),FLYER,150);
 document.getElementById('pdf').onclick=async()=>{const b=await SPIN.eventFlyer.pdf(FLYER),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Locandina.pdf';a.click()};
 </script>

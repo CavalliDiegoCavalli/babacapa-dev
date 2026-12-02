@@ -16,14 +16,14 @@
                                                              ufficiale; color: fascia; ring: contorno dello stemma; logo: url)
      when: {day: 'Domenica', date: '15 · 11 · 26', time: '9:00'},
      venue: {name: 'PalaLemine', address: 'Via Montale 24, Almenno San Bartolomeo (BG)'},
-     androidSoon: true                       QR di Google Play sfocato con "Coming soon" (finché Android non è in produzione)
-   } */
+   }
+   1.35.3-dev.21 (Diego, 2026-12-02): Babacapa è in produzione anche su Google Play, i due QR sono nitidi (niente più androidSoon). */
 (function () {
   const NS = (window.SPIN = window.SPIN || {});
   const BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
   const assets = {
     logo: BASE + '../icons/babacapa-logo-horizontal-reverse.svg',
-    qrIos: BASE + 'flyer/qr-app-store.svg', qrPlay: BASE + 'flyer/qr-play-sfocato.png',
+    qrIos: BASE + 'flyer/qr-app-store.svg', qrPlay: BASE + 'flyer/qr-google-play.svg',
     badgeIos: BASE + 'flyer/badge-app-store.svg', badgePlay: BASE + 'flyer/badge-google-play.png'
   };
   // token del registro Tribuna (platform/design-system/tokens.css), come nel sorgente HTML della locandina
@@ -174,18 +174,16 @@
     body(4, 600); liL.forEach(ls => { x.save(); x.translate(M, y + 1.9); poly([[1.3 * Math.tan(20 * Math.PI / 180), 0], [3.4 + 1.3 * Math.tan(20 * Math.PI / 180), 0], [3.4, 1.3], [0, 1.3]], C.accent); x.restore();
       x.fillStyle = C.ink; ls.forEach(l => { y += 4 * 1.5; x.fillText(l, M + 6, y - 1.6); }); });
     y += 3; body(3, 500); x.fillStyle = C.muted; x.fillText('* solo per le gare supportate', M, y + 3 * 1.2);
-    // QR: App Store nitido; Google Play sfocato con "Coming soon" finché Android non è in produzione
+    // QR dell'App Store e di Google Play, tutti e due nitidi
     const qrH = QW + 3.5 + 12 + 1 + 3.2 * 1.4, qy = AP_Y + (AP_H - qrH) / 2;
-    const qr = (qx, im, badge, sub, soon) => {
+    const qr = (qx, im, badge, sub) => {
       x.fillStyle = '#fff'; x.fillRect(qx, qy, QW, QW); x.strokeStyle = C.ink; x.lineWidth = .6; x.strokeRect(qx + .3, qy + .3, QW - .6, QW - .6);
-      if (im) { x.globalAlpha = soon ? .55 : 1; x.drawImage(im, qx + 3, qy + 3, QW - 6, QW - 6); x.globalAlpha = 1; }
-      if (soon) { disp(6); const t = 'COMING SOON', sw = tw(t) + 8, sh = 8.6; x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 4; x.shadowOffsetY = 1.5;
-        skewBox(qx + QW / 2 - sw / 2, qy + QW / 2 - sh / 2, sw, sh, C.stage); x.restore(); x.fillStyle = C.onStage; x.textAlign = 'center'; x.fillText(t, qx + QW / 2, qy + QW / 2 + 2.1); x.textAlign = 'left'; }
+      if (im) x.drawImage(im, qx + 3, qy + 3, QW - 6, QW - 6);
       if (badge) { const bw = 12 * badge.width / badge.height; x.drawImage(badge, qx + QW / 2 - bw / 2, qy + QW + 3.5, bw, 12); }
       body(3.2, 600); x.fillStyle = C.muted; x.textAlign = 'center'; x.fillText(sub, qx + QW / 2, qy + QW + 3.5 + 12 + 1 + 3.2); x.textAlign = 'left';
     };
-    qr(q1, qrIos, badgeIos, 'iPhone e iPad', false);
-    qr(q2, qrPlay, badgePlay, 'Android', d.androidSoon !== false);
+    qr(q1, qrIos, badgeIos, 'iPhone e iPad');
+    qr(q2, qrPlay, badgePlay, 'Android');
     return { crests: [!!crA, !!crB], images: [logo, qrIos, qrPlay, badgeIos, badgePlay].every(Boolean) };
   }
 
