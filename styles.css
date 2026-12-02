@@ -865,7 +865,7 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .tob.ring .tob-w i{animation:tobw 1.5s ease-out infinite}
 .tob.ring .tob-w i:nth-child(2){animation-delay:.5s}
 .tob.ring .tob-w i:nth-child(3){animation-delay:1s}
-@keyframes tobw{0%{inset:0;opacity:.85}100%{inset:-36px -64px;opacity:0;border-radius:var(--radius-xl)}}
+@keyframes tobw{0%{inset:0;opacity:0}6%{opacity:.85}100%{inset:-36px -64px;opacity:0;border-radius:var(--radius-xl)}}
 @keyframes tobsh{0%,48%,100%{transform:none}4%{transform:translateX(-5px) rotate(-1.5deg)}8%{transform:translateX(5px) rotate(1.5deg)}12%{transform:translateX(-5px) rotate(-1.5deg)}16%{transform:translateX(5px) rotate(1.5deg)}20%{transform:translateX(-4px) rotate(-1deg)}24%{transform:translateX(4px) rotate(1deg)}28%{transform:translateX(-3px)}32%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tob.ring{animation:none}.tob.ring .tob-w i{animation-duration:3s}}
 /* Time out sopra il cronometro (1.35.3-dev.15, tavola D2): referto rabbuiato e bloccato finché il banner c'è */
@@ -902,7 +902,9 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .clkw i:nth-child(3){animation-delay:calc(var(--clk-ph,0ms) + 1.4s)}
 .live.clkrun .clkc{border-color:var(--crit)}
 .live.clkrun .clkw{display:block}
-@keyframes clkw{0%{inset:0;opacity:.9}57%,100%{inset:-40px;opacity:0;border-radius:32px}}
+/* WebKit (iPad): a ogni nuovo giro l'opacità riparte subito mentre il bordo resta per un istante a fine corsa, e l'onda compariva
+   piena e larga (Diego, 2026-12-02); l'onda parte trasparente e sale in ~0,1 s, così quell'istante non si vede (1.35.3-dev.18) */
+@keyframes clkw{0%{inset:0;opacity:0}4%{opacity:.9}57%,100%{inset:-40px;opacity:0;border-radius:32px}}
 @media (prefers-reduced-motion:reduce){.clkw i{animation-duration:5.6s}}
 /* barra della gara: con l'interruttore del tema (1.35.3-dev.9) la colonna di destra copriva il 4Q; ora prende lo spazio che le serve
    e il titolo a sinistra si accorcia (1.35.3-dev.10) */
@@ -941,5 +943,7 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 /* panchina a 4 per fila: "non ancora entrato" va su due righe, interlinea stretta per non allungare le tessere */
 .bench .tile .nf{line-height:1.1}
 /* tastiera aperta in una finestra (1.35.3-dev.17): la finestra si centra nello spazio sopra la tastiera, il resto non si muove */
+.ov{transition:bottom .25s ease-out}
 .ov.kbup{bottom:var(--ovkb,0px)}
+@media (prefers-reduced-motion:reduce){.ov{transition:none}}
 .ov.kbup>.sheet{max-height:calc(100% - var(--space-16))}
