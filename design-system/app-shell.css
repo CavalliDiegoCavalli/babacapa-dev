@@ -24,6 +24,12 @@
   /* Babacapa (Diego, 2026-10-27): la sezione Home è il solo simbolo delle corsie */
   .tnav a.tnav-ic .tbi{display:flex}.tnav a.tnav-ic svg{width:26px;height:26px}
   .pbar .acc-in .tbav{background:var(--brand-orange);color:#14202B}
+  /* SP-IN (2026-12-11, 1.35.4-dev.1): a destra "powered by" (testo, non cliccabile) e il tab BABACAPA con il logo, prima dell'avatar */
+  .pbar .pbar-pw{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#8A96A1;margin-right:calc(-1 * var(--space-12));white-space:nowrap}
+  .pbar .pbar-bb{display:inline-flex;align-items:center;height:40px;padding:0 16px;transform:skewX(-12deg);text-decoration:none;flex:none}
+  .pbar .pbar-bb img{height:22px;width:auto;display:block;transform:skewX(12deg)}
+  @media (hover:hover){.pbar .pbar-bb:hover{background:rgba(255,255,255,.1)}}
+  .pbar .pbar-bb:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 }
 
 /* ---------- telefono: barra dei tab flottante chiara (v2) ---------- */
