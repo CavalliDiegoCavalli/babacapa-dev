@@ -970,3 +970,17 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 @media (prefers-reduced-motion:reduce){.lvoff-dot i{animation:none;opacity:0}}
 .lvoff-t{flex:1;min-width:0;font-size:var(--fs-12);line-height:1.2}
 .lvoff-s{flex:none;padding:var(--space-2) var(--space-4);background:rgb(0 0 0 / .25);font:700 var(--fs-13) var(--mono)}
+
+/* Falli 2026-27 (1.35.4-dev.4): codice cerchiato = conta per il GD, come sul modulo; GD in cronologia; chi della panchina */
+.cc{display:inline-block;border:2px solid currentColor;border-radius:var(--radius-round);padding:0 var(--space-4);line-height:1.1}
+.pd .ac b .cc{padding:1px var(--space-8);font-size:.78em;line-height:1.15}
+.fl .cc{border-width:1.5px;font-size:.9em}
+.ev .tx b.cc{border-width:1.5px;padding:0 3px}
+.ev .tx b.gdx{color:var(--crit)}
+.pips i b{white-space:nowrap}
+.bwho{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.bwho .bw{min-height:36px;padding:0 var(--space-8);border-radius:var(--radius-md);border:1.5px solid rgba(255,255,255,.55);background:transparent;color:inherit;font:inherit;font-size:var(--fs-12);font-weight:700}
+.bwho .bw.on{background:#fff;color:#14202B;border-color:#fff}
+.pd.pdsheet{position:static;box-shadow:none;max-height:none}
+.pd.pdsheet.pdsB{background:color-mix(in srgb,var(--B) 58%,#000)}
+.pd .pdg{display:flex;flex-direction:column;gap:var(--space-8)}

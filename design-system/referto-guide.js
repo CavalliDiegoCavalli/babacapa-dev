@@ -87,6 +87,13 @@ ${hoop(31.5, 150)}${hoop(528.5, 150)}${hoop(280, 12, true)}${hoop(280, 288, true
     { id: 'tocco', screen: 'live', target: 'giocatore-in-campo', place: 'right', icon: 'hand',
       title: 'Un tocco per ogni azione',
       text: 'Tocca un giocatore <b>In campo</b> per segnare tiri, canestri e falli. Tocca un giocatore in <b>Panchina</b> per farlo entrare.' },
+    /* SP-IN (2026-12-12, 1.35.4-dev.4, tela Falli 2026-27): falli gravi nel dialog del giocatore e provvedimenti della panchina */
+    { id: 'falli', screen: 'live-falli', target: 'falli-gravi', place: 'left', icon: 'hand',
+      title: 'Falli gravi: cerchiato vuol dire GD',
+      text: 'I falli gravi sono <b>Tecnici</b>, <b>Tattico</b> e <b>Flagrante</b>. Quelli cerchiati contano per il GD: questo giocatore ha già un T1 di categoria 1, quindi un altro cerchiato vale GD e il referto lo segnala da solo.' },
+    { id: 'panchina', screen: 'live-panchina', target: 'panchina', place: 'left', icon: 'hand',
+      title: 'I falli della panchina',
+      text: 'Da <b>Panchina</b> segni <b>C1</b> all’allenatore, oppure scegli chi della panchina ha commesso il fallo e segni <b>B1</b> o <b>B2</b>. Vanno tutti nella riga dell’allenatore, che va in GD da solo.' },
     /* SP-IN (Diego, 2026-12-02, 1.35.3-dev.23, tela https://claude.ai/artifact/R2xqqPc7FbM4x5Dupr829E): cronometro, time out e note */
     { id: 'cronometro', screen: 'live', target: 'cronometro', place: 'bottom', icon: 'flag',
       title: 'Il cronometro',

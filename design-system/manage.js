@@ -174,7 +174,7 @@
      st = { games: { league, other, all }, team: Valori, roles: { 1: Valori, …, 5: Valori } }
      Valori = { ppgOther, ppgLeague, q: [q1, q2, q3, q4], total, pct3, fouls, illegal, unsport, tech }
      ppgOther = punti medi a partita non di campionato; illegal/unsport/tech = percentuali medie per partita di
-     campionato di difese illegali, falli antisportivi e falli tecnici. Un valore mancante si mostra "—". */
+     campionato di difese illegali, falli tattici e flagranti (prima antisportivi: SP-IN 2026-12-12) e falli tecnici. Un valore mancante si mostra "—". */
   function statRows(g) {
     g = g || {};
     return [
@@ -189,7 +189,7 @@
       ['Tiro', 'Canestri da 3', 'sul totale dei canestri realizzati', v => pct(v.pct3)],
       ['Falli', 'Falli medi a partita', '', v => dec(v.fouls), g.all],
       ['Falli', 'Difese illegali', 'sul totale dei falli, partite di campionato', v => pct(v.illegal), g.league],
-      ['Falli', 'Falli antisportivi', 'sul totale dei falli, partite di campionato', v => pct(v.unsport), g.league],
+      ['Falli', 'Falli tattici e flagranti', 'sul totale dei falli, partite di campionato', v => pct(v.unsport), g.league],
       ['Falli', 'Falli tecnici', 'sul totale dei falli, partite di campionato', v => pct(v.tech), g.league]
     ];
   }

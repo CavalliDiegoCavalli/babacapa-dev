@@ -2297,3 +2297,22 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 #sqfdlg .sqf-tabs{max-width:none;flex:none}
 .sqffoot{margin-top:auto}
 .sqffoot-a{gap:var(--space-12);align-items:center}
+
+/* Capitolo Regole 2026-27 (1.35.4-dev.4) */
+.rgx{display:flex;flex-direction:column;gap:var(--space-16);max-width:760px}
+.rgx-p{border-top:1px solid var(--line);padding-top:var(--space-12)}
+.rgx-pt{display:flex;align-items:center;gap:var(--space-8)}
+.rgx-pt h2{margin:0;font-size:var(--fs-18)}
+.rgx-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--primary-fill);color:var(--on-fill);font-size:var(--fs-14)}
+.rgx-pb{display:flex;gap:var(--space-16);align-items:flex-start}
+.rgx-tx{flex:1;min-width:0}
+.rgx-tx p{margin:var(--space-8) 0 0;line-height:1.45}
+.rgx-g{flex:none;width:120px;height:auto;border-radius:var(--radius-md);background:var(--line)}
+.rgx-ref{margin-top:var(--space-8);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);border:1px solid var(--line);border-radius:var(--radius-md)}
+.rgx-ref small{width:100%;font-size:var(--fs-11);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rgx-codes{display:inline-flex;gap:var(--space-8);align-items:center;font-family:var(--font-mono);font-weight:700;color:var(--ink)}
+.rgx-code{display:inline-block;padding:0 var(--space-4)}
+.rgx-code.cc{border:2px solid currentColor;border-radius:var(--radius-round)}
+.rgx-line{display:inline-block;width:36px;border-top:2px solid currentColor}
+.rgx-note{margin:0;color:var(--muted)}
+@media (max-width:560px){.rgx-g{width:84px}}

@@ -21,8 +21,18 @@
   'use strict';
   const core = window.SPIN.core, esc = core.esc;
 
-  const FN = { P: 'Fallo personale', L: 'Difesa illegale', T: 'Fallo tecnico', U: 'Fallo antisportivo', D: 'Espulsione diretta' };
-  /* testi di Diego (2026-11-06): non cambiarli senza di lui; niente numero di tiri liberi nella difesa illegale */
+  /* Falli 2026-27 (regole EISI, 1.35.4-dev.4): la chiave della (i) viene dal codice intero, non dalla prima lettera (DI e D).
+     Giocatore: P, L, T1 (tecnico cat. 1), T2 (cat. 2), DI (tattico), FL (flagrante), U (antisportivo dei referti vecchi), D,
+     GD (secondo fallo cerchiato). Panchina (y 'cfoul', b = chi l'ha commesso, rs = rissa): C1 (tecnico all'allenatore),
+     B (tecnico alla panchina), BP (espulsione dalla panchina), BDR (espulsione di un dirigente), R (rissa), D (allenatore). */
+  const FN = { P: 'Fallo personale', L: 'Difesa illegale', T: 'Fallo tecnico', T1: 'Fallo tecnico · categoria 1', T2: 'Fallo tecnico · categoria 2', DI: 'Fallo tattico', FL: 'Fallo flagrante', U: 'Fallo antisportivo', D: 'Espulsione diretta', GD: 'Espulsione per somma di falli · GD',
+    C1: 'Fallo tecnico all\'allenatore', B: 'Fallo tecnico alla panchina', BP: 'Espulsione dalla panchina', BDR: 'Espulsione di un dirigente', R: 'Espulsione per rissa' };
+  const fkey = e => { const k = String(e.k || (e.y === 'cfoul' ? 'T1' : 'P'));
+    if (e.y === 'cfoul') { if (e.rs) return 'R'; if (k === 'B1') return 'B'; if (k === 'B2') return 'BP'; if (k === 'BD2') return 'BDR'; if (k === 'D') return 'D'; return e.w === 'vice' ? 'T' : 'C1'; }
+    if (k === 'T1' || k === 'T2' || k === 'D') return k; if (/^DI/.test(k)) return 'DI'; if (/^FL/.test(k)) return 'FL';
+    const L = k.charAt(0); return L === 'L' || L === 'U' || L === 'T' ? L : 'P'; };
+  const grave = k => k === 'T1' || /^FL/.test(k) || String(k).charAt(0) === 'U';   // conta per il GD del giocatore
+  /* testi di Diego: L, D e U del 2026-11-06 (non cambiarli senza di lui); i falli 2026-27 approvati il 2026-12-12 (tela Falli) */
   const INFO = {
     L: ['Si chiama difesa illegale ed è segnalata con la lettera L.',
       'Il difensore marca un avversario di ruolo minore (il ruolo è il primo numero della maglia).',
@@ -35,8 +45,39 @@
       'Per l\'atleta che lo effettua conta come un fallo in più e al secondo antisportivo consegue un\'espulsione diretta; la squadra che lo subisce effettua 2 tiri liberi e riparte dalla rimessa laterale con il possesso palla.'],
     D: ['Si chiama espulsione diretta ed è segnalata con entrambi i polsi chiusi rivolti verso l\'alto.',
       'È la sanzione per un comportamento gravemente scorretto verso avversari, arbitro o pubblico.',
-      'L\'atleta lascia subito la gara e non può più rientrare; la squadra che lo subisce effettua 2 tiri liberi.']
+      'L\'atleta lascia subito la gara e non può più rientrare; la squadra che lo subisce effettua 2 tiri liberi.'],
+    T1: ['È segnalato con le mani a T; è di categoria 1, la più grave.',
+      'È un comportamento scorretto, con o senza contatto: proteste irrispettose, simulare un fallo subito, agitare le mani davanti agli occhi di un avversario o provocarlo.',
+      'Per l\'atleta conta come un fallo in più e al secondo fallo grave (tecnico di categoria 1 o flagrante) viene espulso; la squadra avversaria effettua un tiro libero e il gioco riprende con una rimessa dal punto più vicino a dove si trovava la palla.'],
+    T2: ['È segnalato con le mani a T; è di categoria 2, la meno grave.',
+      'È un comportamento che rallenta o disturba il gioco, come ritardare la ripresa dopo un richiamo o appendersi all\'anello.',
+      'Per l\'atleta conta come un fallo in più ma non porta all\'espulsione; la squadra avversaria effettua un tiro libero e il gioco riprende con una rimessa dal punto più vicino a dove si trovava la palla.'],
+    DI: ['È segnalato con il braccio alzato a pugno chiuso che scende in avanti.',
+      'È un contatto non necessario per fermare un contropiede o il cronometro, senza un vero tentativo di giocare la palla.',
+      'Per l\'atleta conta come un fallo in più ma non porta all\'espulsione; chi lo subisce effettua i tiri liberi e la sua squadra riparte da una rimessa laterale nella propria zona di difesa.'],
+    FL: ['È segnalato con le braccia alzate sopra la testa e la mano destra che stringe il polso sinistro.',
+      'È un contatto duro, imprudente o pericoloso, che non è un\'azione di gioco legittima.',
+      'Per l\'atleta conta come un fallo in più e al secondo fallo grave (flagrante o tecnico di categoria 1) viene espulso; chi lo subisce effettua i tiri liberi e la sua squadra riparte da una rimessa laterale nella propria zona di difesa.'],
+    GD: ['È segnalata dal tavolo con la paletta GD.',
+      'L\'atleta ha commesso il secondo fallo grave: due tecnici di categoria 1, due flagranti oppure un flagrante e un tecnico.',
+      'Lascia subito la gara, non può più rientrare e non può restare a guardare la partita.'],
+    C1: ['È segnalato con le mani a T rivolte verso la panchina.',
+      'È un comportamento scorretto dell\'allenatore, come proteste irrispettose verso gli arbitri.',
+      'Al secondo tecnico l\'allenatore viene espulso; la squadra avversaria effettua un tiro libero e il gioco riprende con una rimessa dal punto più vicino a dove si trovava la palla.'],
+    B: ['È segnalato con le mani a T rivolte verso la panchina.',
+      'È un comportamento scorretto di chi siede in panchina: vice allenatore, dirigenti, giocatori in panchina o esclusi.',
+      'Viene addebitato all\'allenatore, che con tre falli della panchina, oppure un suo tecnico e due della panchina, viene espulso; la squadra avversaria effettua un tiro libero.'],
+    BP: ['È segnalata con entrambi i pugni chiusi rivolti verso l\'alto.',
+      'Un giocatore in panchina, un escluso o il vice allenatore ha avuto un comportamento gravemente scorretto.',
+      'Lascia subito la gara; conta anche come fallo della panchina per l\'espulsione dell\'allenatore e la squadra avversaria effettua i tiri liberi.'],
+    BDR: ['È segnalata con entrambi i pugni chiusi rivolti verso l\'alto.',
+      'Un dirigente della squadra ha avuto un comportamento gravemente scorretto.',
+      'Lascia subito la gara; conta come fallo della panchina per l\'espulsione dell\'allenatore e la squadra avversaria effettua i tiri liberi.'],
+    R: ['Chi siede in panchina è entrato in campo durante una rissa o è stato coinvolto.',
+      'Lascia subito la gara; non conta per l\'espulsione dell\'allenatore.']
   };
+  /* immagine del gesto dell'arbitro (avatar di Diego, 2026-12-12); GD, L, U e rissa senza immagine */
+  const GESTO = { T1: 'tecnico', T2: 'tecnico', T: 'tecnico', C1: 'tecnico', B: 'tecnico', DI: 'tattico', FL: 'flagrante', D: 'espulsione', BP: 'espulsione', BDR: 'espulsione' };
   /* durate (sez. 4 e 5): evento 4 s, formazioni 5 s, time out 10 s; fine quarto 4,2 s solo se dopo c'è altro */
   const DUR = { burst: 4000, lineup: 5000, to: 10000, q: 4200, end: 7000 };
   const OUT = 520, GAP = 380;
@@ -50,7 +91,7 @@
   const ql = q => q <= 4 ? q + 'Q' : 'S' + (q - 4);
   const asc = a => a.slice().sort((x, y) => x - y);
   const sum = a => a.reduce((x, y) => x + y, 0);
-  const special = k => !!k && 'LTUD'.indexOf(String(k).charAt(0)) >= 0;
+  const special = k => !!k && k !== 'P';   // (i) su ogni fallo diverso dal personale (chiave di fkey)
   /* "Mario Rinaldi" → "M. Rinaldi" */
   function shortName(s) { const p = String(s || '').trim().split(/\s+/).filter(Boolean); return p.length < 2 ? (p[0] || '') : p[0].charAt(0) + '. ' + p.slice(1).join(' '); }
   function nameScale(s) { const w = Math.max(1, ...String(s).split(/\s+/).map(x => x.length)); return Math.max(.5, Math.min(1, 8 / w, 14 / Math.max(1, String(s).length))).toFixed(2); }
@@ -60,7 +101,7 @@
     const z = k => Array.from({ length: k }, () => 0), nq = Math.max(4, ph.q || 1);
     const s = { sc: { A: 0, B: 0 }, qp: { A: z(nq), B: z(nq) }, pts: { A: {}, B: {} }, pf: { A: {}, B: {} }, dq: { A: {}, B: {} },
       tf: { A: z(nq), B: z(nq) }, to: { A: 0, B: 0 }, subs: { A: 0, B: 0 }, ft: { A: 0, B: 0 }, bk: { A: 0, B: 0 },
-      ill: { A: 0, B: 0 }, tec: { A: 0, B: 0 }, uns: { A: 0, B: 0 }, esp: { A: 0, B: 0 }, rp: { A: z(5), B: z(5) },
+      ill: { A: 0, B: 0 }, tec: { A: 0, B: 0 }, uns: { A: 0, B: 0 }, gv: { A: {}, B: {} }, esp: { A: 0, B: 0 }, rp: { A: z(5), B: z(5) },
       run: { t: null, p: 0 }, best: { A: 0, B: 0 }, court: { A: [], B: [] }, feed: [], h: '', entered: [] };
     const role = (t, x) => { const p = ((g.gioc || {})[t] || []).find(y => String(y.n) === String(x)); const r = p && p.r ? +p.r : Math.floor(+x / 10); return r >= 1 && r <= 5 ? r : 0; };
     const nm = (t, x) => shortName(((g.nomi || {})[t] || {})[x]);
@@ -99,15 +140,18 @@
         if (e.own) f.num = '';
         f.hiA = t === 'A' ? 'lv-hi' : 'lv-lo'; f.hiB = t === 'B' ? 'lv-hi' : 'lv-lo';
       } else if (e.y === 'foul') {
-        const L = String(e.k || 'P').charAt(0);
+        let L = fkey(e);
         s.pf[t][e.n] = (s.pf[t][e.n] || 0) + 1; s.tf[t][qi] = (s.tf[t][qi] || 0) + 1;
-        if (L === 'L') s.ill[t]++; if (L === 'T') s.tec[t]++; if (L === 'U') s.uns[t]++;
+        if (L === 'L') s.ill[t]++; if (L === 'T' || L === 'T1' || L === 'T2') s.tec[t]++; if (L === 'U' || L === 'DI' || L === 'FL') s.uns[t]++;
+        if (grave(String(e.k))) { s.gv[t][e.n] = (s.gv[t][e.n] || 0) + 1; if (s.gv[t][e.n] === 2) { L = 'GD'; s.esp[t]++; s.dq[t][e.n] = true; } }
         if (L === 'D') { s.esp[t]++; s.dq[t][e.n] = true; }
         f.L = L; f.ord = s.pf[t][e.n]; f.foul = true; f.tag = FN[L] || FN.P; f.who = nm(t, e.n); f.whoX = f.ord + '° fallo';
         f.info = special(L) ? L : '';
       } else if (e.y === 'cfoul') {
-        f.foul = true; f.num = ''; f.tag = e.w === 'vice' || e.w === 'B' ? 'Fallo al vice allenatore' : 'Fallo all\'allenatore'; f.who = '';
-        if (String(e.k || '').charAt(0) === 'D') s.esp[t]++;
+        const L = fkey(e);
+        f.foul = true; f.num = ''; f.tag = L === 'T' ? 'Fallo al vice allenatore' : L === 'D' ? 'Espulsione dell\'allenatore' : FN[L]; f.who = '';
+        f.L = L; f.info = special(L) ? L : '';
+        if (L === 'D' || L === 'BP' || L === 'BDR' || L === 'R') s.esp[t]++;
       } else if (e.y === 'sub') {
         const c = s.court[t], o = +e.o, nn = +e.e, j = c.indexOf(o);
         if (j >= 0) c[j] = nn; else c.push(nn);
@@ -180,7 +224,7 @@
       R('Ruoli 1 e 2', 'punti', rp.A[0] + rp.A[1], rp.B[0] + rp.B[1]), R('Ruolo 3', 'punti', rp.A[2], rp.B[2]), R('Ruolo 4', 'punti', rp.A[3], rp.B[3]), R('Ruolo 5', 'punti', rp.A[4], rp.B[4]),
       R('Miglior parziale', '', s.best.A, s.best.B, v => v + '–0'),
       R('Falli di squadra', 'nel ' + qn(s.cq).toLowerCase(), s.tf.A[qi] || 0, s.tf.B[qi] || 0, null, true), R('Falli', 'in totale', sum(s.tf.A), sum(s.tf.B), null, true),
-      R('Difese illegali', '', s.ill.A, s.ill.B, null, true), R('Antisportivi', '', s.uns.A, s.uns.B, null, true), R('Tecnici', '', s.tec.A, s.tec.B, null, true),
+      R('Difese illegali', '', s.ill.A, s.ill.B, null, true), R('Tattici e flagranti', '', s.uns.A, s.uns.B, null, true), R('Tecnici', '', s.tec.A, s.tec.B, null, true),
       R('Espulsioni', '', s.esp.A, s.esp.B, null, true), R('Time out', '', s.to.A, s.to.B), R('Cambi', '', s.subs.A, s.subs.B)].join('');
   }
   function feedHtml(s, T, newest, tablet) {
@@ -229,10 +273,10 @@ ${court.map(x => row(x, true, false)).join('')}${bench.map((x, k) => row(x, fals
     } else {
       let big, title, who;
       if (e.y === 'score') { big = '+' + e.p; title = +e.p === 1 ? 'Tiro libero' : 'Canestro'; who = e.own ? 'Autocanestro' : [e.n, s.nm(t, e.n)].filter(Boolean).join(' '); }
-      else if (e.y === 'foul') { const L = String(e.k || 'P').charAt(0), o = s.pf[t][e.n] || 1; big = L === 'D' ? 'ESP' : o + '°'; title = FN[L] || FN.P; who = [e.n, s.nm(t, e.n)].filter(Boolean).join(' ') + (L === 'D' ? ' · lascia la gara' : ' · ' + o + '° fallo'); }
+      else if (e.y === 'foul') { const L = f.L || fkey(e), o = s.pf[t][e.n] || 1, x = L === 'D' || L === 'GD'; big = x ? (L === 'GD' ? 'GD' : 'ESP') : o + '°'; title = FN[L] || FN.P; who = [e.n, s.nm(t, e.n)].filter(Boolean).join(' ') + (x ? ' · lascia la gara' : ' · ' + o + '° fallo'); }
       else { big = '!'; title = f.tag; who = T[t].name; }
       inner = `${e.y !== 'cfoul' && e.n != null && !e.own ? `<span class="lv-b-ghost" aria-hidden="true">${esc(String(e.n))}</span>` : ''}<div class="lv-b-txt"><span class="lv-b-big">${esc(big)}</span><span class="lv-b-col"><span class="lv-b-title">${esc(title)}</span><span class="lv-b-who">${esc(who)}</span></span></div>`;
-      if (e.y === 'foul' && special(e.k)) inner += `<button type="button" class="lv-b-info" data-lv-info="${f.i}" aria-label="Cos'è: ${esc(title)}"><span>i</span></button>`;
+      if ((e.y === 'foul' || e.y === 'cfoul') && f.info) inner += `<button type="button" class="lv-b-info" data-lv-info="${f.i}" aria-label="Cos'è: ${esc(title)}"><span>i</span></button>`;
     }
     const cf = three ? `<div class="lv-b-three"><div class="lv-b-flash lv-b-flash2"></div><div class="lv-b-ring lv-b-ring2"></div><div class="lv-b-ring lv-b-ring3"></div><div class="lv-b-cf">${'<i></i>'.repeat(18)}</div></div>` : '';
     return `<div class="lv-burst-w ${tc(t)} ${foul ? 'lv-is-foul' : three ? 'lv-is-three' : ''}" role="status">${cf}<div class="lv-b-dim"></div><div class="lv-b-flash"></div><div class="lv-b-ring"></div>
@@ -400,11 +444,14 @@ ${T2.map(t => `<div class="lv-side lv-side-${t === 'A' ? 'a' : 'b'} ${tc(t)}" st
       if (!queue.length && !playing) paint();
     }
     function openInfo(i) {
-      const e = G.ev[i]; if (!e || !special(e.k)) return;
-      const L0 = String(e.k).charAt(0), t = e.t === 'B' ? 'B' : 'A', s = snap(G, disp.n, disp.ph), tx = INFO[L0];
+      const e = G.ev[i]; if (!e || (e.y !== 'foul' && e.y !== 'cfoul')) return;
+      const t = e.t === 'B' ? 'B' : 'A', s = snap(G, disp.n, disp.ph), fe = s.feed.find(x => x.i === i), L0 = (fe && fe.L) || fkey(e), tx = INFO[L0];
+      if (!tx) return;
+      const kick = e.y === 'cfoul' ? (L0 === 'BDR' || (L0 === 'R' && String(e.b || '').indexOf('dir') === 0) ? 'Dirigente' : L0 === 'C1' || L0 === 'D' ? 'Allenatore' : 'Panchina') : [e.n, s.nm(t, e.n)].filter(Boolean).join(' ');
+      const img = GESTO[L0] ? `<img class="lv-dlg-g" src="${opts.base || ''}design-system/gesti/${GESTO[L0]}.jpg" alt="Gesto dell'arbitro: ${esc(FN[L0])}" width="120" height="147">` : '';
       paused = true; clearTimeout(timer); infoI = i;
-      $('dlg').innerHTML = `<div class="lv-dlg-w"><div class="lv-dlg ${tc(t)}" role="dialog" aria-modal="true" aria-label="${esc(FN[L0])}"><span class="lv-tk-kick"><span>${esc([e.n, s.nm(t, e.n)].filter(Boolean).join(' '))} · ${esc(T[t].name)}</span></span>
-<h2 class="lv-dlg-t">${esc(FN[L0])}</h2>${tx.map(p => `<p class="lv-dlg-p">${esc(p)}</p>`).join('')}<button type="button" class="lv-dlg-b" data-lv-close><span>Torna al live</span></button></div></div>`;
+      $('dlg').innerHTML = `<div class="lv-dlg-w"><div class="lv-dlg ${tc(t)}" role="dialog" aria-modal="true" aria-label="${esc(FN[L0])}"><span class="lv-tk-kick"><span>${esc(kick)} · ${esc(T[t].name)}</span></span>
+<div class="lv-dlg-c${img ? ' lv-has-g' : ''}"><div class="lv-dlg-x"><h2 class="lv-dlg-t">${esc(FN[L0])}</h2>${tx.map(p => `<p class="lv-dlg-p">${esc(p)}</p>`).join('')}</div>${img}</div><button type="button" class="lv-dlg-b" data-lv-close><span>Torna al live</span></button></div></div>`;
       const b = root.querySelector('[data-lv-close]'); if (b) b.focus();
       if (opts.onInfo) try { opts.onInfo(L0); } catch (_) {}
     }
