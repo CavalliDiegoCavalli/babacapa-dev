@@ -372,6 +372,7 @@ body.is-editing #app .page .wrap:has(.sp-stickybar){padding-bottom:calc(var(--sp
 /* Telefono (1.35.4-dev.1, Diego 2026-12-11): nel Profilo, prima di "Il tuo lavoro", la riga "powered by" + simbolo + Babacapa
    che apre la pagina BABACAPA (#/babacapa); senza accesso sta sotto il modulo di accesso. Su PC e tablet c'è il tab in alto. */
 .acx-bb{gap:var(--space-8);border-bottom:1px solid var(--line-soft)}
+.acx-bb .acx-bb-mk{display:inline-flex;align-items:center;gap:var(--space-8);transform-origin:30% 50%}   /* 1.35.4-dev.2: il marchio che trilla, riga e freccia ferme */
 .acx-bb .acx-bb-pw{font-family:var(--font-mono);font-size:var(--fs-11);letter-spacing:.06em;color:var(--muted)}
 .acx-bb .acx-bb-m{display:flex;flex:none}.acx-bb .acx-bb-m svg{width:22px;height:22px}
 .acx-bb b{font-family:var(--font-display);font-weight:900;font-stretch:62%;font-style:italic;text-transform:uppercase;font-size:var(--fs-17)}
