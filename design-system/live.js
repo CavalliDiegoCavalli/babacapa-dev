@@ -25,7 +25,7 @@
      Giocatore: P, L, T1 (tecnico cat. 1), T2 (cat. 2), DI (tattico), FL (flagrante), U (antisportivo dei referti vecchi), D,
      GD (secondo fallo cerchiato). Panchina (y 'cfoul', b = chi l'ha commesso, rs = rissa): C1 (tecnico all'allenatore),
      B (tecnico alla panchina), BP (espulsione dalla panchina), BDR (espulsione di un dirigente), R (rissa), D (allenatore). */
-  const FN = { P: 'Fallo personale', L: 'Difesa illegale', T: 'Fallo tecnico', T1: 'Fallo tecnico · categoria 1', T2: 'Fallo tecnico · categoria 2', DI: 'Fallo tattico', FL: 'Fallo flagrante', U: 'Fallo antisportivo', D: 'Espulsione diretta', GD: 'Espulsione per somma di falli · GD',
+  const FN = { P: 'Fallo personale', L: 'Difesa illegale', T: 'Fallo tecnico', T1: 'Fallo tecnico · Cat. 1', T2: 'Fallo tecnico · Cat. 2', DI: 'Fallo tattico', FL: 'Fallo flagrante', U: 'Fallo antisportivo', D: 'Espulsione diretta', GD: 'Espulsione per somma di falli · GD',
     C1: 'Fallo tecnico all\'allenatore', B: 'Fallo tecnico alla panchina', BP: 'Espulsione dalla panchina', BDR: 'Espulsione di un dirigente', R: 'Espulsione per rissa' };
   const fkey = e => { const k = String(e.k || (e.y === 'cfoul' ? 'T1' : 'P'));
     if (e.y === 'cfoul') { if (e.rs) return 'R'; if (k === 'B1') return 'B'; if (k === 'B2') return 'BP'; if (k === 'BD2') return 'BDR'; if (k === 'D') return 'D'; return e.w === 'vice' ? 'T' : 'C1'; }

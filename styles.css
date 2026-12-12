@@ -984,3 +984,11 @@ input.agp-d.miss::placeholder{color:var(--crit)}
 .pd.pdsheet{position:static;box-shadow:none;max-height:none}
 .pd.pdsheet.pdsB{background:color-mix(in srgb,var(--B) 58%,#000)}
 .pd .pdg{display:flex;flex-direction:column;gap:var(--space-8)}
+
+/* 1.35.4-dev.5: B1 e B2 sulla card del giocatore in panchina, al posto di "Chi esce per far entrare" */
+.ocwh .ocwn{font-size:var(--fs-18)}
+.ocwh .ocb{flex:1;min-width:0;height:44px;border:0;border-radius:var(--radius-md);background:#fff;color:#14202B;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.ocwh .ocb b{font-family:var(--font-mono);font-size:var(--fs-15)}.ocwh .ocb b .cc{border-width:1.5px;padding:0 var(--space-4)}
+.ocwh .ocb small{font-size:var(--fs-11);font-weight:700;color:#5A6670}
+.ocwh .ocb.dq b{color:var(--crit)}
+.ocwh .ocb[disabled]{opacity:.45}
