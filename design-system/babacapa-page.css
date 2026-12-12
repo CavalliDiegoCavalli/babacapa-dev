@@ -14,7 +14,10 @@
 .bbx-it{font-weight:900;font-style:italic;font-stretch:62%;text-transform:uppercase}
 
 /* barra propria: logo e voci che al passaggio si colorano con il riquadro inclinato che si decomprime */
-.bbx-nav{position:sticky;top:0;z-index:20;background:var(--bbx-ink);padding-top:env(safe-area-inset-top,0px)}
+.bbx-nav{position:sticky;top:0;z-index:20;background:var(--bbx-ink);padding-top:max(env(safe-area-inset-top,0px),var(--nat-sat,0px))}
+/* 1.35.4-dev.3 (Diego, 2026-12-12): la barra della pagina parte dal bordo dello schermo e si prende lei lo spazio della barra di stato:
+   senza questa regola #app aggiungeva il suo margine (--top-pad) e sopra il logo restava una banda scura vuota */
+#app:has(>.bbx-page){padding-top:0}
 .bbx-navin{max-width:1240px;margin:0 auto;padding:0 48px;height:72px;display:flex;align-items:center;gap:40px}
 .bbx-logo{display:flex}.bbx-logo img{height:24px;width:auto;display:block}
 .bbx-nv{display:flex;gap:6px}
@@ -143,7 +146,10 @@
   .bbx-flow{grid-template-columns:minmax(0,1fr)}
   .bbx-fbox{padding:24px}
   .bbx-fn{font-size:38px}
-  .bbx-fmid{flex-direction:row;flex-wrap:wrap;padding:18px 4px;justify-content:flex-start}
+  .bbx-fmid{flex-direction:row;flex-wrap:wrap;padding:18px 4px;justify-content:flex-start;column-gap:clamp(4px,1.6vw,8px)}
+  /* 1.35.4-dev.3 (Diego, 2026-12-12): "dati in comune" su una riga sua, le tre chip sempre insieme sulla riga sotto, a misura dello schermo */
+  .bbx-fml{flex-basis:100%}
+  .bbx-chip{flex:none;white-space:nowrap;font-size:clamp(13px,4.2vw,16px);padding:6px clamp(9px,3vw,14px)}
   .bbx-con{padding:110px 0 calc(32px + env(safe-area-inset-bottom,0px))}
   .bbx-con h2{font-size:40px}
   .bbx-mail{font-size:22px}
