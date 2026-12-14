@@ -2527,3 +2527,7 @@ body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
 .sqs-pal-r{display:grid;grid-template-columns:repeat(6,34px);gap:8px}
 .sqs-p[data-v="#ffffff"]{box-shadow:0 0 0 1px rgba(0,0,0,.55)}
 .sav-anc.is-fsb{cursor:zoom-in}   /* analisi dal telefono: il tocco sul campo apre lo schermo intero (1.35.4-dev.25) */
+/* Bilanciamento A/D (Diego, 2026-12-14, 1.35.5-dev.1): partita con le statistiche PRO = pallino contornato d'oro, come il tasto PRO */
+.sav-andt.is-pro{stroke:var(--brand-orange);stroke-width:3}
+.sav-antk.is-pro{box-sizing:border-box;border:2px solid var(--brand-orange)}
+.sav-anspk circle.is-pro{stroke:var(--brand-orange);stroke-width:2;vector-effect:non-scaling-stroke}
