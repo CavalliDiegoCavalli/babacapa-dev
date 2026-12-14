@@ -2444,3 +2444,8 @@ html.sav-anfs-on,html.sav-anfs-on body{overflow:hidden}
 .svt-bk{width:44px;height:32px;flex:none;border:0;background:var(--primary-fill);color:var(--on-fill);display:grid;place-items:center;cursor:pointer;padding:0}.svt-bk svg{width:20px;height:20px}
 .svt-bar2{height:38px;background:var(--page)}
 .svt--v .svt-fils,.svt--v .svt-cron{top:82px}
+/* raccolta dal telefono, passo Squadre in due schermate (1.35.4-dev.11, Diego 2026-12-14) */
+.sav-rone{padding:var(--space-8) var(--space-12)}
+.sav-rone>.sav-rteam{max-width:none}
+.sav-rptel{margin:0 var(--space-12) var(--space-8)}
+.sav-rprep--tel .sav-rtop .sav-rflip{min-height:40px;padding:0 10px}
