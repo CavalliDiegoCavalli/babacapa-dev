@@ -1769,7 +1769,7 @@ body.pdv-on{overflow:hidden}
 .sav-rfch .num{color:var(--muted)}.sav-rfch .num.is-ok{color:var(--ok)}
 .sav-rfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
 .sav-rfg button{height:52px;border-radius:8px;font-weight:700;font-size:var(--fs-20);cursor:pointer;border:1.5px solid var(--rc);background:var(--surface);color:var(--ri)}
-.sav-rfg button[aria-pressed="true"]{background:var(--rc);color:#fff}
+.sav-rfg button[aria-pressed="true"]{background:var(--rc);color:var(--rf,#fff)}
 .sav-rff{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12);flex-wrap:wrap}
 /* chiusura */
 .sav-rendg{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--space-16);padding:var(--space-16);min-height:0}
@@ -2319,9 +2319,10 @@ button.sav-ankpi[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0
 
 /* Statistiche avanzate · raccolta dal telefono, proposta 4 "Un passo per schermata" (1.35.4-dev.7, Diego 2026-12-13;
    25-statistiche-telefono.js). Sempre in orizzontale: con il telefono in verticale ruota tutta la pagina (body.sav-rot). */
-.svt{overflow:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.svt{overflow:hidden;padding:0}   /* tutta la larghezza: le aree di sicurezza le lascia già #app (1.35.4-dev.18) */
 body.sav-rot .svt{padding:0}
-.svt-bar{height:44px;flex:none;display:flex;align-items:center;gap:6px;padding:0 var(--space-8);background:var(--surface);border-bottom:1px solid var(--line);min-width:0}
+.svt-bar{height:44px;flex:none;display:flex;align-items:center;gap:6px;padding:0 var(--space-8);background:var(--surface);border-bottom:1px solid var(--line);min-width:0;position:relative}
+.svt-bar>.svt-inv{position:absolute;left:50%;top:0;transform:translateX(-50%)}   /* Inverti al centro dello schermo (1.35.4-dev.18) */
 .svt-sp{flex:1 1 0;min-width:0}
 .svt-back{width:32px;height:40px;display:grid;place-items:center;color:var(--ink);flex:none}.svt-back svg{width:20px;height:20px}
 .svt-tt{display:flex;align-items:baseline;gap:6px;min-width:0;flex:0 1 auto}
@@ -2347,9 +2348,11 @@ body.sav-rot .svt{padding:0}
 .svt-body{flex:1;min-height:0;display:flex;gap:var(--space-8);padding:var(--space-8);position:relative}
 .svt-team{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;background:var(--surface);border-top:4px solid var(--rc);padding:var(--space-8)}
 .svt-th{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-8)}
-.svt-th b:first-child{font-size:var(--fs-12);color:var(--rc);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svt-th .num{font-size:var(--fs-17)}
+.svt-th b:first-child{font-size:var(--fs-12);color:var(--ri);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svt-th .num{font-size:var(--fs-17)}
 .svt-on{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}
-.svt-pl{min-height:0;border:2px solid var(--rc);background:var(--surface);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:4px 7px;text-align:left;cursor:pointer;overflow:hidden}
+/* card dei giocatori come sul tablet (.sav-rpl), adattate alla griglia 3 × 2 (1.35.4-dev.18) */
+.svt-on>.svt-pl{height:auto;min-height:0;padding:2px 4px;gap:2px;overflow:hidden}
+.svt-on>.svt-pl .sav-rpno{font-size:20px}.svt-on>.svt-pl .sav-rpnm{font-size:var(--fs-12);-webkit-line-clamp:1}
 .svt-pn{font-size:24px;line-height:1;color:var(--rc)}
 .svt-pl small{font-size:var(--fs-11);color:var(--muted)}
 .svt-pm{font-size:var(--fs-12);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:1em}
