@@ -246,11 +246,13 @@ ${hoop(31.5, 150)}${hoop(528.5, 150)}${hoop(280, 12, true)}${hoop(280, 288, true
     const card = T.layer.querySelector('.rgd-card');
     const lbl = T.o.label ? T.o.label(i, tot, s) : `Guida · ${i + 1} di ${tot}`; // SP-IN (2026-11-03): occhiello del tour e delle guide per ruolo
     card.setAttribute('aria-label', lbl.replace(' · ', ', passo '));
+    // SP-IN (2026-12-14, 1.35.4-dev.14, Diego): barra di avanzamento in cima al riquadro al posto dei pallini, che con molti
+    // passi spingevano Indietro e Avanti fuori dal riquadro; il numero del passo resta nell'occhiello
     card.innerHTML = `<span class="rgd-arrow" aria-hidden="true"></span>
   <header><span class="rgd-step">${esc(lbl)}</span><button type="button" class="rgd-exit" data-rgd="exit">Esci</button></header>
   <div class="rgd-body">${s.icon ? `<span class="rgd-ic">${ico(s.icon, 20)}</span>` : ''}<div><h2>${esc(s.title)}</h2><p>${s.text}</p></div></div>
-  <footer><span class="rgd-dots" aria-hidden="true">${(d => Array.from({ length: d.n }, (_, k) => `<i${k === d.k ? ' class="on"' : ''}></i>`).join(''))(T.o.dots ? T.o.dots(i, s) : { n: tot, k: i })}</span>
-    <span class="rgd-btns">${i ? '<button type="button" class="btn" data-rgd="back">Indietro</button>' : ''}${last ? '<button type="button" class="btn go" data-rgd="done">Fine</button>' : `<button type="button" class="btn primary" data-rgd="next">Avanti ${ico('right', 16, 2.4)}</button>`}</span></footer>`;
+  <span class="rgd-prog" aria-hidden="true"><i style="width:${(d => Math.round((d.k + 1) / Math.max(1, d.n) * 1000) / 10)(T.o.dots ? T.o.dots(i, s) : { n: tot, k: i })}%"></i></span>
+  <footer><span class="rgd-btns">${i ? '<button type="button" class="btn" data-rgd="back">Indietro</button>' : ''}${last ? '<button type="button" class="btn go" data-rgd="done">Fine</button>' : `<button type="button" class="btn primary" data-rgd="next">Avanti ${ico('right', 16, 2.4)}</button>`}</span></footer>`;
     if (T.ro) T.ro.disconnect();
     if (T.el && window.ResizeObserver) { T.ro = new ResizeObserver(() => T && place()); T.ro.observe(T.el); }
     place();

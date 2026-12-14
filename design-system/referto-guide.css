@@ -60,10 +60,10 @@
 .rgd-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:var(--radius-round);background:var(--primary-soft,#dcefff);color:var(--primary)}
 .rgd-body h2{margin:0 0 6px;font-size:var(--fs-20);font-weight:800;letter-spacing:-.01em;line-height:1.15}
 .rgd-body p{margin:0;font-size:var(--fs-15);line-height:1.45}
-.rgd-card footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
-.rgd-dots{display:inline-flex;gap:6px;align-items:center}
-.rgd-dots i{width:7px;height:7px;border-radius:var(--radius-pill);background:var(--line-strong);opacity:.55}
-.rgd-dots i.on{width:18px;background:var(--primary);opacity:1}
+.rgd-card footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:6px}
+/* SP-IN (2026-12-14, 1.35.4-dev.14): barra di avanzamento al posto dei pallini */
+.rgd-prog{position:absolute;left:0;right:0;top:0;height:4px;background:var(--line);border-radius:var(--radius-lg) var(--radius-lg) 0 0;overflow:hidden}
+.rgd-prog i{display:block;height:100%;background:var(--primary);transition:width .25s var(--ease,ease)}
 .rgd-btns{display:inline-flex;gap:8px}
 .rgd-btns .btn{height:40px}
 .rgd-btns .btn svg{width:16px;height:16px}
