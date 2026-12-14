@@ -1399,7 +1399,7 @@ body.pdv-on{overflow:hidden}
 /* Dati gara: tendina degli ufficiali registrati */
 .uf-f{position:relative}
 .uf-h{display:block;min-height:16px;margin-top:var(--space-2);font-size:var(--fs-12);color:var(--muted)}
-.uf-d{position:absolute;left:0;top:100%;z-index:30;width:min(380px,100%);min-width:280px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow-2);display:flex;flex-direction:column;max-height:340px;overflow-y:auto}
+.uf-d{position:absolute;left:0;top:100%;z-index:960;width:min(380px,100%);min-width:280px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:var(--shadow-2);display:flex;flex-direction:column;max-height:340px;overflow-y:auto}
 .uf-d[hidden]{display:none!important}
 .uf-dh{padding:var(--space-8) var(--space-12);font-size:var(--fs-12);color:var(--muted);border-bottom:1px solid var(--line)}
 .uf-r{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);border:0;border-top:1px solid var(--line);background:transparent;font:inherit;color:var(--ink);text-align:left;min-height:48px;cursor:pointer}
