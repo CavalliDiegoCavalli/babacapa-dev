@@ -2504,3 +2504,15 @@ body.sav-rot .sav-rtop--tel .sav-rsteps,.sav-rtop--tel .sav-rsteps{display:flex;
 .cpk--sheet{max-height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px));overflow-y:auto}
 body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
 .svt-b--vw{min-width:84px;text-align:center}   /* "In campo" e "Atleti" della stessa larghezza (1.35.4-dev.22) */
+/* Tendina dell'ora su PC con il pulsante di conferma (1.35.4-dev.23, 25-orario.js) */
+.opk{position:fixed;z-index:1000;width:168px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-dialog);border-radius:var(--radius-md);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-8)}
+.opk-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.opk-col{display:flex;flex-direction:column;gap:2px;max-height:224px;overflow-y:auto;overscroll-behavior:contain}
+.opk-b{border:0;background:none;color:var(--ink);font-family:var(--font-mono,monospace);font-size:var(--fs-15);padding:var(--space-4) 0;border-radius:var(--radius-sm);cursor:pointer;flex:none}
+.opk-b:hover{background:var(--line)}
+.opk-b.on{background:var(--primary-fill);color:var(--on-fill)}
+.opk-f{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--space-8)}
+.opk-now{font-family:var(--font-mono,monospace);font-size:var(--fs-15);font-weight:700}
+.opk-ok{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:0;border-radius:var(--radius-sm);background:var(--primary-fill);color:var(--on-fill);cursor:pointer}
+.opk-ok svg{width:22px;height:22px}
+.opk-ok:disabled{opacity:.4;cursor:default}
