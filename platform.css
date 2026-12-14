@@ -1139,7 +1139,7 @@ a.back:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .tgx-card p{margin:0;font-size:var(--fs-15);line-height:1.45;color:var(--ink)}
 .tgx-card footer{display:flex;justify-content:flex-end;gap:var(--space-12);flex-wrap:wrap}
 .tgx-mute{margin-top:var(--space-4)}
-.tgl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-self:stretch;width:100%;text-align:left}
+.tgl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;width:100%;text-align:left;cursor:auto;min-height:0;font-weight:inherit}
 .tgl-i{display:flex;align-items:baseline;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid var(--line)}
 .tgl-i b{flex:1;min-width:0}
 .tgl-i small{color:var(--muted)}
