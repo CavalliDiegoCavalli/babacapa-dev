@@ -2459,3 +2459,47 @@ html.sav-anfs-on,html.sav-anfs-on body{overflow:hidden}
 .svp-sw{width:12px;height:12px;border-radius:var(--radius-round);background:var(--rt);flex:none}
 .svp-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .svp-tab .chip{flex:none}
+/* Raccolta dal telefono, correzioni del 2026-12-14 (1.35.4-dev.21, Diego) */
+/* 1) barra ferma in alto fino alla raccolta, il resto scorre; pulsante del passo sulla riga dei passi; colori accanto al nome */
+.sav-rtop--tel{position:sticky;top:0;z-index:3;flex-wrap:nowrap;min-height:52px;padding:4px var(--space-8);gap:var(--space-8)}
+.sav-rtop--tel .sav-rtt{min-width:0;flex:1 1 0}
+.sav-rtop--tel .sav-rtt b{font-size:var(--fs-14);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sav-rtop--tel .sav-rtt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sav-rot .sav-rtop--tel .sav-rsteps,.sav-rtop--tel .sav-rsteps{display:flex;flex:none;gap:2px;font-size:var(--fs-12)}
+.sav-rtop--tel .sav-rsteps span{padding:5px 7px;white-space:nowrap}
+.sav-rtop--tel .sav-rprim{min-height:40px;padding:0 16px;flex:none;font-size:var(--fs-14)}
+.sav-rtop--tel .sav-rback{width:40px;height:40px}
+@container sp (max-width:640px){.sav-rtop--tel .sav-rsteps span:not(.is-on){font-size:0;padding:5px 4px}.sav-rtop--tel .sav-rsteps span:not(.is-on)::first-letter{font-size:var(--fs-12)}}
+.sav-rth--tel{align-items:center;justify-content:flex-start;column-gap:var(--space-12);row-gap:var(--space-8)}
+.sav-rth--tel>span{margin-left:auto}
+.sav-rth--tel .sav-rfs{flex:none}
+.sav-rth--tel .sav-rfs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sav-rth--tel .sav-rsw{gap:6px;align-items:center}
+.sav-rth--tel .sav-rswb{width:32px;height:32px}
+.sav-rth--tel .sav-rpalb{min-height:32px}
+/* 5) giocatori in campo più bassi e panchina con le card del tablet; scorre solo la squadra, con la dissolvenza in fondo */
+.svt-team{gap:4px;padding:6px var(--space-8) 0}
+.svt-tsc{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-bottom:var(--space-8)}
+.svt-tsc.is-more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent)}
+.svt-tsc .sav-rlab{font-size:10px}
+.svt-tsc>.svt-on{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;gap:5px}
+.svt-tsc>.svt-on>.svt-pl{height:56px;min-height:0;padding:2px 4px;gap:1px;overflow:hidden}
+.svt-tsc>.svt-on>.svt-pl .sav-rpno{font-size:18px}.svt-tsc>.svt-on>.svt-pl .sav-rpnm{font-size:var(--fs-11)}
+.svt-tsc>.svt-on>.svt-pl .sav-rcnt{height:8px}.svt-tsc>.svt-on>.svt-pl .sav-rpips i{width:7px;height:7px}
+.svt-tsc>.svt-on.is-lit{box-shadow:0 0 0 4px var(--surface)}
+.svt-bnc{flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.svt-bnc>.sav-rbch{min-height:40px}
+.svt-tsc .sav-rmiss{font-size:var(--fs-11)}
+.svt .sav-rdim{position:absolute}
+/* 2) azioni come nel riquadro del tablet: pulsanti bianchi sul fondo scuro della squadra, grandi quanto lo schermo */
+.svt-body:has(.svt-pad){flex-direction:column}
+.svt-pad{flex:1;min-height:0;background:var(--rd);color:#fff;padding:var(--space-8) 10px 10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.25fr);gap:5px}
+.svt-pad .sav-rag{min-height:0}
+.svt-pad .sav-rac{height:auto;min-height:0}
+.svt-pad .sav-rac b{font-size:24px}.svt-pad .sav-rac small{font-size:var(--fs-12)}
+.svt-pad .sav-rag3{min-height:0}
+.svt-pad .sav-rg1{min-height:0}.svt-pad .sav-rg1>.sav-rac{flex:1}
+.svt-pad .sav-rac.is-cur{outline:4px solid #ffd43b;outline-offset:-4px}
+/* 4) tavolozza dal telefono sempre dentro lo schermo: se non ci sta, scorre */
+.cpk--sheet{max-height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px));overflow-y:auto}
+body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
