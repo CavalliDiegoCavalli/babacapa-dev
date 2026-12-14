@@ -2531,3 +2531,18 @@ body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
 .sav-andt.is-pro{stroke:var(--brand-orange);stroke-width:3}
 .sav-antk.is-pro{box-sizing:border-box;border:2px solid var(--brand-orange)}
 .sav-anspk circle.is-pro{stroke:var(--brand-orange);stroke-width:2;vector-effect:non-scaling-stroke}
+
+/* Statistiche avanzate · andamento (Diego, 2026-12-14, 1.35.6-dev.2): area sfumata sotto la linea che compare dopo la linea */
+.sav-anar{animation:sav-anar .7s .25s ease-out both}
+@keyframes sav-anar{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sav-anar{animation:none}}
+/* pagina PRO dal telefono (Diego, 2026-12-14, 1.35.6-dev.2): filtri sotto "Filtri" a fisarmonica, card una per riga con
+   l'andamento subito sotto la card toccata */
+.sav-anf.sav-anf--tel{display:block}
+.sav-anf--tel .sav-anfsf{padding-left:0}
+.sav-anf--tel .sav-anfsfil{position:static;box-shadow:none;border:0;background:none;padding:var(--space-8) 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sav-anf--tel .sav-anfsfil>.sav-rlk{grid-column:1/-1;justify-self:start}
+.sav-ankpis.sav-ankpis--tel{grid-template-columns:minmax(0,1fr)}
+.sav-ankpis--tel>.sav-antrend{grid-column:1/-1;margin-top:calc(-1 * var(--space-4))}
+/* legenda del campo della pagina PRO: sugli schermi stretti la frase degli esagoni va a capo (usciva dallo schermo del telefono) */
+@container sp (max-width:559px){.sav-anleg>span{white-space:normal}}
