@@ -2426,3 +2426,17 @@ html.sav-anfs-on,html.sav-anfs-on body{overflow:hidden}
 .sav-anfsw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px}
 .sav-anfsc{display:flex;flex-direction:column;gap:6px}
 .sav-anfsc .sav-cmp{min-height:28px}.sav-anfsc .sav-cmps{font-size:var(--fs-12);padding:2px 8px}.sav-anfsc .sav-cmps b.num{font-size:var(--fs-15)}
+
+/* Statistiche avanzate dal telefono, pagina ruotata (1.35.4-dev.8, Diego 2026-12-14): filtri dell'analisi a schermo intero
+   fuori dalla barra di stato e dalla tacca; tendine disegnate nella pagina, nello stesso verso (rselOpen, 25-statistiche-telefono.js) */
+.sav-anfsfil{left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
+.sav-anfs.is-rot .sav-anfsfil{left:env(safe-area-inset-top,0px);right:env(safe-area-inset-bottom,0px)}
+.rsel{position:fixed;inset:0;z-index:990;background:rgba(20,32,43,.45);display:flex;align-items:center;justify-content:center;padding:var(--space-12) calc(var(--space-12) + env(safe-area-inset-bottom,0px)) var(--space-12) calc(var(--space-12) + env(safe-area-inset-top,0px))}
+.rsel-p{width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-dialog);font-family:var(--font-body)}
+.rsel-h{flex:none;padding:var(--space-8) var(--space-12);font-size:var(--fs-12);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
+.rsel-l{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rsel-g{display:block;padding:var(--space-8) var(--space-12) 2px;font-size:var(--fs-11);font-weight:800;color:var(--muted);text-transform:uppercase}
+.rsel-o{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:6px var(--space-12);border:0;border-bottom:1px solid var(--line-soft);background:none;color:var(--ink);font:inherit;font-size:var(--fs-14);font-weight:600;text-align:left;cursor:pointer}
+.rsel-o[aria-selected="true"]{color:var(--primary);font-weight:800}
+.rsel-o svg{width:18px;height:18px;flex:none}
+.rsel-o:disabled{color:var(--muted);cursor:default}
