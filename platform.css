@@ -2503,3 +2503,4 @@ body.sav-rot .sav-rtop--tel .sav-rsteps,.sav-rtop--tel .sav-rsteps{display:flex;
 /* 4) tavolozza dal telefono sempre dentro lo schermo: se non ci sta, scorre */
 .cpk--sheet{max-height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px));overflow-y:auto}
 body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
+.svt-b--vw{min-width:84px;text-align:center}   /* "In campo" e "Atleti" della stessa larghezza (1.35.4-dev.22) */
