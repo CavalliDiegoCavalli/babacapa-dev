@@ -2521,3 +2521,9 @@ body.sav-rot .cpk--sheet{max-height:calc(100vw - 16px)}
 .cpk-c{border-radius:var(--radius-sm)}.cpk-c.is-white{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
 .cpk-c.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
 .cpk--sheet{max-width:520px}
+.cpk-g--12{grid-template-columns:repeat(6,1fr)}   /* 12 colori su 2 file da 6 (1.35.4-dev.25) */
+.cpk-c.is-white{box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)}.cpk-c.is-white.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.cpk:not(.cpk--sheet){width:min(340px,calc(100vw - 16px))}.cpk--sheet{max-width:420px}
+.sqs-pal-r{display:grid;grid-template-columns:repeat(6,34px);gap:8px}
+.sqs-p[data-v="#ffffff"]{box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.sav-anc.is-fsb{cursor:zoom-in}   /* analisi dal telefono: il tocco sul campo apre lo schermo intero (1.35.4-dev.25) */
