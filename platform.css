@@ -2440,3 +2440,7 @@ html.sav-anfs-on,html.sav-anfs-on body{overflow:hidden}
 .rsel-o[aria-selected="true"]{color:var(--primary);font-weight:800}
 .rsel-o svg{width:18px;height:18px;flex:none}
 .rsel-o:disabled{color:var(--muted);cursor:default}
+/* Dati/Statistica dal telefono: barra in due righe con il tasto indietro (proposta R1, Diego 2026-12-14, 1.35.4-dev.9) */
+.svt-bk{width:44px;height:32px;flex:none;border:0;background:var(--primary-fill);color:var(--on-fill);display:grid;place-items:center;cursor:pointer;padding:0}.svt-bk svg{width:20px;height:20px}
+.svt-bar2{height:38px;background:var(--page)}
+.svt--v .svt-fils,.svt--v .svt-cron{top:82px}
